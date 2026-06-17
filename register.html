@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Arts & Smile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background-color: #F6F0E6; color: #2E221B; min-height: 100vh; }
+
+    /* Nav */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; height: 72px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 80px; background: rgba(246,240,230,0.96);
+      border-bottom: 1px solid rgba(184,137,74,0.2);
+      backdrop-filter: blur(10px); z-index: 100;
+    }
+    .nav-logo-link { text-decoration: none; display: flex; align-items: center; gap: 12px; }
+    .nav-logo-box {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, #B8894A 0%, #D4B06A 100%);
+      border-radius: 4px; display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 700;
+      color: #F6F0E6; letter-spacing: -1px;
+    }
+    .nav-logo-text { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; color: #2E221B; }
+    .nav-back {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 600; color: #6B1F2B; text-decoration: none;
+      letter-spacing: 0.05em; transition: gap 0.2s;
+    }
+    .nav-back:hover { gap: 12px; }
+
+    /* Page layout */
+    .page-wrap {
+      min-height: 100vh; padding: 120px 80px 80px;
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px;
+      max-width: 1300px; margin: 0 auto; align-items: start;
+    }
+
+    /* Left panel */
+    .reg-info { position: sticky; top: 100px; }
+    .reg-label {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.22em; color: #B8894A; text-transform: uppercase;
+    }
+    .reg-label::before { content: ''; display: block; width: 40px; height: 1px; background: #B8894A; }
+    .reg-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 56px; font-weight: 600; color: #2E221B;
+      line-height: 1.05; letter-spacing: -0.5px; margin-bottom: 20px;
+    }
+    .reg-title span { color: #6B1F2B; display: block; }
+    .reg-divider { width: 80px; height: 2px; background: linear-gradient(to right, #B8894A, transparent); margin-bottom: 24px; }
+    .reg-desc { font-size: 15px; color: #5C4A3A; line-height: 1.75; margin-bottom: 36px; max-width: 380px; }
+
+    .reg-features { display: flex; flex-direction: column; gap: 16px; margin-bottom: 36px; }
+    .reg-feature { display: flex; align-items: flex-start; gap: 14px; }
+    .reg-feature-icon {
+      width: 38px; height: 38px; flex-shrink: 0;
+      background: rgba(184,137,74,0.12); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; color: #B8894A;
+    }
+    .reg-feature-icon svg { width: 18px; height: 18px; }
+    .reg-feature-title { font-size: 13px; font-weight: 600; color: #2E221B; margin-bottom: 2px; }
+    .reg-feature-text { font-size: 13px; color: #5C4A3A; line-height: 1.5; }
+
+    .reg-contact-note {
+      padding: 18px 20px; border: 1px solid rgba(184,137,74,0.25);
+      border-radius: 8px; background: rgba(184,137,74,0.05);
+      font-size: 13px; color: #5C4A3A; line-height: 1.6;
+    }
+    .reg-contact-note strong { color: #B8894A; }
+
+    /* Form card */
+    .reg-form-card {
+      background: #FFFDF8; border-radius: 16px;
+      border: 1px solid rgba(184,137,74,0.2);
+      padding: 44px 40px; box-shadow: 0 8px 40px rgba(46,34,27,0.07);
+    }
+    .form-section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 600; color: #2E221B;
+      margin-bottom: 20px; padding-bottom: 14px;
+      border-bottom: 1px solid rgba(184,137,74,0.15);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .form-section-title span {
+      width: 28px; height: 28px; background: #B8894A; color: #FFFDF8;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; font-family: 'Inter', sans-serif;
+      flex-shrink: 0;
+    }
+    .reg-form { display: flex; flex-direction: column; gap: 28px; }
+    .form-block { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 7px; }
+    .form-group label {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: #B8894A;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      background: #F6F0E6; border: 1px solid rgba(184,137,74,0.25);
+      border-radius: 6px; padding: 11px 14px;
+      font-family: 'Inter', sans-serif; font-size: 14px; color: #2E221B;
+      outline: none; transition: border-color 0.25s; width: 100%;
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(46,34,27,0.35); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: #B8894A; background: #FFFDF8;
+    }
+    .form-group textarea { resize: vertical; min-height: 88px; }
+    .form-group select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23B8894A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; cursor: pointer; }
+
+    .program-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .program-option { display: none; }
+    .program-option + label {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+      border: 1px solid rgba(184,137,74,0.25); border-radius: 8px;
+      cursor: pointer; font-size: 13px; color: #4B3427; transition: all 0.2s;
+      user-select: none;
+    }
+    .program-option + label:hover { border-color: #B8894A; background: rgba(184,137,74,0.05); }
+    .program-option:checked + label { border-color: #B8894A; background: rgba(184,137,74,0.1); color: #2E221B; font-weight: 600; }
+    .program-option + label::before {
+      content: ''; width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0;
+      border: 2px solid rgba(184,137,74,0.4); transition: all 0.2s;
+    }
+    .program-option:checked + label::before { background: #B8894A; border-color: #B8894A; }
+
+    .divider-line { height: 1px; background: rgba(184,137,74,0.15); }
+
+    .form-checkbox-row { display: flex; align-items: flex-start; gap: 12px; }
+    .form-checkbox-row input[type=checkbox] { width: 16px; height: 16px; margin-top: 2px; accent-color: #B8894A; flex-shrink: 0; cursor: pointer; }
+    .form-checkbox-row label { font-size: 13px; color: #5C4A3A; line-height: 1.5; cursor: pointer; }
+
+    .btn-register {
+      width: 100%; padding: 16px; background: #6B1F2B; color: #FFFDF8;
+      border: none; border-radius: 8px; font-family: 'Inter', sans-serif;
+      font-size: 14px; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; cursor: pointer; transition: background 0.25s;
+      margin-top: 4px;
+    }
+    .btn-register:hover { background: #4E1420; }
+
+    .form-note { text-align: center; font-size: 12px; color: rgba(46,34,27,0.45); margin-top: 12px; line-height: 1.5; }
+
+    /* Success state */
+    .success-banner {
+      display: none; text-align: center; padding: 32px;
+      background: rgba(74, 124, 89, 0.08); border: 1px solid rgba(74,124,89,0.3);
+      border-radius: 10px; margin-top: 16px;
+    }
+    .success-banner.show { display: block; }
+    .success-banner h3 { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: #4a7c59; margin-bottom: 8px; }
+    .success-banner p { font-size: 14px; color: #5C4A3A; line-height: 1.6; }
+
+    @media (max-width: 960px) {
+      .page-wrap { grid-template-columns: 1fr; padding: 100px 24px 60px; gap: 40px; }
+      .reg-info { position: static; }
+      nav { padding: 0 24px; }
+      .reg-title { font-size: 40px; }
+      .form-row { grid-template-columns: 1fr; }
+      .program-options { grid-template-columns: 1fr; }
+      .reg-form-card { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="Arts & Smile - Complete.html" class="nav-logo-link">
+      <div class="nav-logo-box">A&amp;S</div>
+      <span class="nav-logo-text">Arts &amp; Smile</span>
+    </a>
+    <a href="Arts & Smile - Complete.html" class="nav-back">← Back to Home</a>
+  </nav>
+
+  <div class="page-wrap">
+
+    <!-- Left Info -->
+    <div class="reg-info">
+      <div class="reg-label">ADMISSIONS OPEN</div>
+      <h1 class="reg-title">Begin Your<span>Musical Journey.</span></h1>
+      <div class="reg-divider"></div>
+      <p class="reg-desc">Take the first step towards mastering Indian Classical Arts. Fill in the form and our team will reach out to schedule your trial class and guide you through the enrollment process.</p>
+
+      <div class="reg-features">
+        <div class="reg-feature">
+          <div class="reg-feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div>
+            <div class="reg-feature-title">Free Trial Class</div>
+            <div class="reg-feature-text">Experience a session with our faculty before committing.</div>
+          </div>
+        </div>
+        <div class="reg-feature">
+          <div class="reg-feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div>
+            <div class="reg-feature-title">Flexible Batches</div>
+            <div class="reg-feature-text">Weekday and weekend timings to suit your schedule.</div>
+          </div>
+        </div>
+        <div class="reg-feature">
+          <div class="reg-feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <div class="reg-feature-title">Expert Faculty</div>
+            <div class="reg-feature-text">Learn from seasoned artists with decades of experience.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reg-contact-note">
+        Need help? Call us at <strong>+91 98765 43210</strong> or email <strong>admissions@artsandsmile.com</strong><br>
+        Mon – Sat · 9 AM to 7 PM
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="reg-form-card">
+      <form class="reg-form" id="reg-form" onsubmit="submitReg(event)" novalidate>
+
+        <div class="form-block">
+          <div class="form-section-title"><span>1</span> Personal Information</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name *</label>
+              <input type="text" name="firstName" placeholder="First name" required>
+            </div>
+            <div class="form-group">
+              <label>Last Name *</label>
+              <input type="text" name="lastName" placeholder="Last name" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Date of Birth</label>
+              <input type="date" name="dob">
+            </div>
+            <div class="form-group">
+              <label>Gender</label>
+              <select name="gender">
+                <option value="">Select</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Prefer not to say</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" name="email" placeholder="your@email.com" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" name="phone" placeholder="+91 00000 00000" required>
+            </div>
+            <div class="form-group">
+              <label>City / Location</label>
+              <input type="text" name="city" placeholder="Your city">
+            </div>
+          </div>
+        </div>
+
+        <div class="divider-line"></div>
+
+        <div class="form-block">
+          <div class="form-section-title"><span>2</span> Program Selection</div>
+          <div class="form-group">
+            <label>Choose a Program *</label>
+            <div class="program-options">
+              <input type="radio" name="program" id="p1" class="program-option" value="Carnatic Vocal">
+              <label for="p1">Carnatic Vocal</label>
+              <input type="radio" name="program" id="p2" class="program-option" value="Violin">
+              <label for="p2">Violin</label>
+              <input type="radio" name="program" id="p3" class="program-option" value="Ghatam">
+              <label for="p3">Ghatam</label>
+              <input type="radio" name="program" id="p4" class="program-option" value="Veda & Heritage">
+              <label for="p4">Veda &amp; Heritage</label>
+              <input type="radio" name="program" id="p5" class="program-option" value="Beyond the Scales">
+              <label for="p5">Beyond the Scales</label>
+              <input type="radio" name="program" id="p6" class="program-option" value="Not sure yet">
+              <label for="p6">Not Sure Yet</label>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Experience Level</label>
+              <select name="level">
+                <option value="">Select level</option>
+                <option>Absolute Beginner</option>
+                <option>Some Prior Training</option>
+                <option>Intermediate</option>
+                <option>Advanced</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Preferred Batch</label>
+              <select name="batch">
+                <option value="">Select timing</option>
+                <option>Weekday Morning (9 AM – 12 PM)</option>
+                <option>Weekday Evening (4 PM – 8 PM)</option>
+                <option>Weekend Morning (8 AM – 1 PM)</option>
+                <option>Flexible / Open to any</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Registering For</label>
+            <select name="regFor">
+              <option value="">Select</option>
+              <option>Myself (Adult)</option>
+              <option>My Child</option>
+              <option>Both</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="divider-line"></div>
+
+        <div class="form-block">
+          <div class="form-section-title"><span>3</span> Additional Details</div>
+          <div class="form-group">
+            <label>How did you hear about us?</label>
+            <select name="source">
+              <option value="">Select</option>
+              <option>Social Media</option>
+              <option>Friend / Family Referral</option>
+              <option>Google Search</option>
+              <option>Event / Workshop</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message or Special Requests</label>
+            <textarea name="message" placeholder="Any questions, preferred days, or details you'd like to share..."></textarea>
+          </div>
+          <div class="form-checkbox-row">
+            <input type="checkbox" id="trial" name="trial" checked>
+            <label for="trial">I would like to book a <strong>free trial class</strong> before enrolling.</label>
+          </div>
+          <div class="form-checkbox-row">
+            <input type="checkbox" id="agree" name="agree" required>
+            <label for="agree">I agree to be contacted by Arts &amp; Smile regarding admissions and upcoming events.</label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-register">REGISTER NOW →</button>
+        <p class="form-note">Your information is kept private and will only be used for admission purposes.</p>
+      </form>
+
+      <div class="success-banner" id="success-banner">
+        <h3>Registration Received!</h3>
+        <p>Thank you for registering with Arts &amp; Smile. Our admissions team will contact you within 24 hours to confirm your trial class and guide you through the next steps.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function submitReg(e) {
+      e.preventDefault();
+      var form = document.getElementById('reg-form');
+      var banner = document.getElementById('success-banner');
+      form.style.display = 'none';
+      banner.classList.add('show');
+      banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  </script>
+</body>
+</html>

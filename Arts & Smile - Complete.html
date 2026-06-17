@@ -1,0 +1,2779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arts & Smile - Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F6F0E6;
+      color: #2E221B;
+      overflow-x: hidden;
+    }
+
+    /* Navigation Bar */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 80px;
+      background-color: rgba(246, 240, 230, 0);
+      border-bottom: 1px solid rgba(184, 137, 74, 0);
+      transition: all 0.3s ease;
+      z-index: 1000;
+      width: 100%;
+    }
+
+    nav.scrolled {
+      background-color: rgba(246, 240, 230, 0.95);
+      border-bottom-color: rgba(184, 137, 74, 0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-logo {
+      height: 50px;
+      width: 50px;
+      opacity: 0;
+      animation: fadeIn 0.8s ease 0.2s forwards;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-logo-placeholder {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #B8894A 0%, #D4B06A 100%);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #F6F0E6;
+      letter-spacing: -1px;
+    }
+
+    /* Navigation Links */
+    .nav-center {
+      display: flex;
+      gap: 50px;
+      opacity: 0;
+      animation: fadeIn 0.8s ease 0.3s forwards;
+    }
+
+    .nav-center a {
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      color: #2E221B;
+      transition: color 0.3s ease;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-center a:hover {
+      color: #6B1F2B;
+    }
+
+    /* CTA Button */
+    .nav-cta {
+      opacity: 0;
+      animation: fadeIn 0.8s ease 0.4s forwards;
+    }
+
+    .btn-enroll {
+      padding: 12px 32px;
+      background-color: #6B1F2B;
+      color: #F6F0E6;
+      border: none;
+      border-radius: 2px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-enroll:hover {
+      background-color: #4E1420;
+    }
+
+    /* Hero Section */
+    .hero {
+      width: 100%;
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .carousel-container {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+
+    .carousel-slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .carousel-slide.active {
+      opacity: 1;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: kenBurns 12s ease-in-out forwards;
+    }
+
+    .carousel-slide:not(.active) img {
+      animation: none;
+    }
+
+    @keyframes kenBurns {
+      from {
+        transform: scale(1);
+      }
+      to {
+        transform: scale(1.05);
+      }
+    }
+
+    /* Gradient Overlay */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(246, 240, 230, 0.92) 0%, rgba(246, 240, 230, 0.75) 45%, rgba(246, 240, 230, 0) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Hero Content */
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 500px;
+      padding-left: 80px;
+      opacity: 0;
+      animation: fadeUpIn 0.8s ease 0.3s forwards;
+      text-align: left;
+    }
+
+    .hero-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: #B8894A;
+      margin-bottom: 40px;
+      text-transform: uppercase;
+    }
+
+    .hero-divider {
+      width: 30px;
+      height: 1px;
+      background: linear-gradient(to right, #B8894A, transparent);
+      margin-bottom: 40px;
+    }
+
+    .hero-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 72px;
+      font-weight: 700;
+      line-height: 0.95;
+      color: #2E221B;
+      margin-bottom: 32px;
+      letter-spacing: -1px;
+    }
+
+    .hero-headline .highlight {
+      color: #6B1F2B;
+    }
+
+    .hero-subtext {
+      font-size: 18px;
+      line-height: 1.6;
+      color: #2E221B;
+      margin-bottom: 48px;
+      font-weight: 400;
+      opacity: 0.9;
+    }
+
+    /* CTA Buttons */
+    .hero-buttons {
+      display: flex;
+      gap: 24px;
+      opacity: 0;
+      animation: slideUpIn 0.8s ease 0.6s forwards;
+    }
+
+    .btn-primary {
+      padding: 16px 48px;
+      background-color: #6B1F2B;
+      color: #F6F0E6;
+      border: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary:hover {
+      background-color: #4E1420;
+    }
+
+    .btn-secondary {
+      padding: 16px 48px;
+      background-color: transparent;
+      color: #6B1F2B;
+      border: 2px solid #6B1F2B;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-secondary:hover {
+      background-color: #6B1F2B;
+      color: #F6F0E6;
+    }
+
+    /* Carousel Dots */
+    .carousel-dots {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+      z-index: 3;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .dot.active {
+      background-color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* About Section */
+    .about-section {
+      width: 100%;
+      padding: 80px 80px;
+      background-color: #F6F0E6;
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          rgba(200, 180, 150, 0.02) 0px,
+          rgba(200, 180, 150, 0.02) 1px,
+          transparent 1px,
+          transparent 2px
+        );
+      position: relative;
+    }
+
+    .about-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    /* Section Label */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: #B8894A;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+    }
+
+    .lotus-icon {
+      width: 16px;
+      height: 16px;
+      opacity: 0.8;
+    }
+
+    /* Main Heading */
+    .about-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 72px;
+      font-weight: 600;
+      line-height: 0.95;
+      margin-bottom: 40px;
+      letter-spacing: -1px;
+    }
+
+    .about-heading .dark {
+      color: #2E221B;
+      display: block;
+    }
+
+    .about-heading .maroon {
+      color: #6B1F2B;
+      display: block;
+    }
+
+    /* Decorative Divider */
+    .divider {
+      width: 100px;
+      height: 2px;
+      background: linear-gradient(to right, #B8894A, transparent);
+      margin-bottom: 48px;
+      position: relative;
+    }
+
+    .divider::after {
+      content: '✦';
+      position: absolute;
+      left: 40px;
+      top: -7px;
+      color: #B8894A;
+      font-size: 12px;
+    }
+
+    /* Body Content */
+    .about-body {
+      font-size: 20px;
+      line-height: 1.9;
+      color: #4B4037;
+      max-width: 620px;
+      margin-bottom: 48px;
+    }
+
+    .about-body p {
+      margin-bottom: 24px;
+    }
+
+    .about-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Buttons */
+    .about-buttons {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .btn-know-story {
+      padding: 16px 32px;
+      background-color: #6B1F2B;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-know-story:hover {
+      background-color: #4E1420;
+    }
+
+    .link-explore {
+      color: #6B1F2B;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.3s ease;
+      letter-spacing: 0.5px;
+    }
+
+    .link-explore:hover {
+      color: #4E1420;
+    }
+
+    /* Right Side Image */
+    .about-image-container {
+      position: relative;
+    }
+
+    .about-image {
+      width: 100%;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(46, 34, 27, 0.12);
+      display: block;
+    }
+
+    /* Values Section */
+    .values-section {
+      width: 100%;
+      padding: 0 80px 120px;
+      background-color: #F6F0E6;
+      background-image: 
+        repeating-linear-gradient(
+          90deg,
+          rgba(200, 180, 150, 0.02) 0px,
+          rgba(200, 180, 150, 0.02) 1px,
+          transparent 1px,
+          transparent 2px
+        );
+    }
+
+    .values-container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 60px;
+      margin-top: 80px;
+    }
+
+    .value-item {
+      text-align: center;
+    }
+
+    .value-icon {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .value-icon svg {
+      width: 100%;
+      height: 100%;
+      max-width: 80px;
+      max-height: 80px;
+    }
+
+    .value-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: #2E221B;
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    .value-description {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #4B4037;
+      opacity: 0.9;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeUpIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== Programs Section ===== */
+    .programs-section {
+      width: 100%;
+      padding: 80px 80px;
+      background-color: #F6F0E6;
+    }
+
+    .programs-container { max-width: 1440px; margin: 0 auto; }
+
+    .programs-header { text-align: center; margin-bottom: 56px; }
+
+    .programs-label {
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px; font-size: 12px; font-weight: 600;
+      letter-spacing: 0.22em; color: #B8894A;
+      text-transform: uppercase; margin-bottom: 20px;
+    }
+    .programs-label svg { width: 18px; height: 18px; }
+
+    .programs-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 62px; font-weight: 600;
+      color: #2E221B; line-height: 1.1;
+      margin-bottom: 20px; letter-spacing: -0.5px;
+    }
+
+    .programs-divider {
+      display: flex; align-items: center;
+      justify-content: center; gap: 14px; margin-bottom: 22px;
+    }
+    .programs-divider::before, .programs-divider::after {
+      content: ''; display: block; width: 70px;
+      height: 1px; background: #B8894A;
+    }
+    .programs-divider svg { width: 20px; height: 20px; }
+
+    .programs-subtitle {
+      font-size: 16px; color: #5C4A3A;
+      line-height: 1.65; max-width: 640px; margin: 0 auto;
+    }
+
+    .programs-grid { display: flex; flex-direction: column; gap: 14px; }
+
+    .program-row-featured {
+      display: grid; grid-template-columns: 63fr 37fr;
+      border-radius: 14px; overflow: hidden;
+      border: 1px solid rgba(184,137,74,0.2);
+    }
+
+    .program-featured-img {
+      width: 100%; height: 420px;
+      object-fit: cover; display: block;
+    }
+
+    .program-featured-content {
+      background: #FFFDF8; padding: 52px 44px;
+      display: flex; flex-direction: column;
+      justify-content: center; position: relative; overflow: hidden;
+    }
+
+    .program-row-three {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    }
+
+    .program-card {
+      border-radius: 14px; overflow: hidden;
+      border: 1px solid rgba(184,137,74,0.2); background: #FFFDF8;
+    }
+
+    .program-card-img {
+      width: 100%; height: 230px; object-fit: cover; display: block;
+    }
+
+    .program-card-content {
+      padding: 26px 28px 32px; position: relative; overflow: hidden;
+    }
+
+    .program-row-footer {
+      display: grid; grid-template-columns: 37fr 63fr;
+      border-radius: 14px; overflow: hidden;
+      border: 1px solid rgba(184,137,74,0.2);
+    }
+
+    .program-footer-img {
+      width: 100%; height: 280px; object-fit: cover; display: block;
+    }
+
+    .program-footer-content {
+      background: #FFFDF8; padding: 52px 64px;
+      display: flex; flex-direction: column;
+      justify-content: center; position: relative; overflow: hidden;
+    }
+
+    .prog-meta {
+      display: flex; align-items: center;
+      gap: 7px; margin-bottom: 8px;
+    }
+    .prog-meta svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .prog-num {
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 0.12em; color: #B8894A;
+    }
+
+    .prog-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px; font-weight: 600;
+      color: #6B1F2B; line-height: 1.15; margin-bottom: 16px;
+    }
+
+    .prog-desc {
+      font-size: 14px; color: #5C4A3A;
+      line-height: 1.75; max-width: 290px;
+    }
+
+    .prog-watermark {
+      position: absolute; bottom: -8px; right: -8px;
+      width: 120px; height: 120px;
+      opacity: 0.08; pointer-events: none;
+    }
+
+    /* Active nav link */
+    .nav-center a.active { color: #B8894A; position: relative; }
+    .nav-center a.active::after {
+      content: ''; position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 1.5px; background: #B8894A; border-radius: 2px;
+    }
+
+    /* ===== Events Section ===== */
+    .events-section {
+      width: 100%; padding: 80px 80px;
+      background-color: #F6F0E6;
+      background-image: repeating-linear-gradient(90deg,rgba(200,180,150,0.02) 0px,rgba(200,180,150,0.02) 1px,transparent 1px,transparent 2px);
+    }
+    .events-container { max-width: 1440px; margin: 0 auto; }
+    .events-header { text-align: center; margin-bottom: 36px; }
+    .events-label {
+      display: flex; align-items: center; justify-content: center;
+      gap: 14px; font-size: 12px; font-weight: 600;
+      letter-spacing: 0.22em; color: #B8894A;
+      text-transform: uppercase; margin-bottom: 20px;
+    }
+    .events-label::before, .events-label::after {
+      content: ''; display: block; width: 60px; height: 1px; background: #B8894A;
+    }
+    .events-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 62px; font-weight: 600; color: #2E221B;
+      line-height: 1.1; margin-bottom: 18px; letter-spacing: -0.5px;
+    }
+    .events-subtitle {
+      font-size: 16px; color: #5C4A3A; line-height: 1.65;
+      max-width: 580px; margin: 0 auto 20px;
+    }
+    .events-divider {
+      display: flex; align-items: center; justify-content: center;
+      gap: 12px; margin-bottom: 32px;
+    }
+    .events-divider::before, .events-divider::after {
+      content: ''; display: block; width: 50px; height: 1px; background: rgba(184,137,74,0.5);
+    }
+    .events-divider svg { width: 18px; height: 18px; }
+
+    /* Tabs */
+    .events-tabs {
+      display: flex; justify-content: center;
+      gap: 0; border-bottom: 1px solid rgba(184,137,74,0.2);
+      margin-bottom: 36px;
+    }
+    .events-tab {
+      padding: 12px 32px; font-size: 12px; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: #5C4A3A; background: none; border: none;
+      cursor: pointer; position: relative;
+      transition: color 0.25s; border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+    }
+    .events-tab:hover { color: #2E221B; }
+    .events-tab.active { color: #B8894A; border-bottom-color: #B8894A; }
+
+    /* Carousel wrapper */
+    .events-carousel-outer { position: relative; }
+    .events-carousel-track-wrap { overflow: hidden; }
+    .events-carousel-track {
+      display: flex; gap: 20px;
+      transition: transform 0.45s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* Event card */
+    .event-card {
+      flex: 0 0 calc(25% - 15px);
+      min-width: 0; background: #FFFDF8;
+      border-radius: 12px; overflow: hidden;
+      border: 1px solid rgba(184,137,74,0.18);
+      display: flex; flex-direction: column;
+    }
+    .event-card-img-wrap { position: relative; flex-shrink: 0; }
+    .event-card-img-wrap img {
+      width: 100%; height: 200px;
+      object-fit: cover; display: block;
+    }
+    .event-date-badge {
+      position: absolute; top: 14px; left: 14px;
+      background: #6B1F2B; color: #fff;
+      padding: 8px 12px; border-radius: 4px;
+      text-align: center; line-height: 1;
+    }
+    .event-date-badge .month {
+      font-size: 10px; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      display: block; margin-bottom: 2px;
+    }
+    .event-date-badge .day {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px; font-weight: 700;
+      display: block; line-height: 1;
+    }
+    .event-date-badge .year {
+      font-size: 10px; display: block; opacity: 0.8; margin-top: 2px;
+    }
+    .event-card-body {
+      padding: 24px 22px 20px; display: flex;
+      flex-direction: column; flex: 1;
+    }
+    .event-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 600; color: #2E221B;
+      margin-bottom: 4px; line-height: 1.2;
+    }
+    .event-subtitle {
+      font-size: 13px; color: #B8894A; margin-bottom: 12px;
+    }
+    .event-mini-divider {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 14px;
+    }
+    .event-mini-divider::before, .event-mini-divider::after {
+      content: ''; display: block; flex: 1;
+      height: 1px; background: rgba(184,137,74,0.2);
+    }
+    .event-mini-divider svg { width: 12px; height: 12px; flex-shrink: 0; }
+    .event-meta { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
+    .event-meta-row {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: #5C4A3A;
+    }
+    .event-meta-row svg { width: 14px; height: 14px; flex-shrink: 0; color: #B8894A; }
+    .event-desc {
+      font-size: 13px; color: #5C4A3A; line-height: 1.65;
+      margin-bottom: 18px; flex: 1;
+    }
+    .event-view-link {
+      font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #B8894A;
+      text-decoration: none; display: inline-flex;
+      align-items: center; gap: 6px;
+      padding-top: 14px; border-top: 1px solid rgba(184,137,74,0.15);
+      margin-top: auto; transition: gap 0.2s;
+    }
+    .event-view-link:hover { gap: 10px; }
+
+    /* Arrows */
+    .events-arrow {
+      position: absolute; top: 40%; transform: translateY(-50%);
+      width: 44px; height: 44px; border-radius: 50%;
+      background: #FFFDF8; border: 1px solid rgba(184,137,74,0.3);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; z-index: 5; font-size: 18px; color: #2E221B;
+      transition: all 0.2s;
+    }
+    .events-arrow:hover { background: #B8894A; color: #fff; border-color: #B8894A; }
+    .events-arrow.ev-prev { left: -56px; }
+    .events-arrow.ev-next { right: -56px; }
+    .events-arrow:disabled { opacity: 0.3; cursor: default; }
+    .events-arrow:disabled:hover { background: #FFFDF8; color: #2E221B; border-color: rgba(184,137,74,0.3); }
+
+    /* Dots */
+    .events-dots {
+      display: flex; justify-content: center; gap: 10px; margin-top: 28px;
+    }
+    .events-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      border: 1.5px solid #B8894A; background: transparent;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .events-dot.active { background: #B8894A; }
+
+    /* Bottom info bar */
+    .events-info-bar {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      border: 1px solid rgba(184,137,74,0.2);
+      border-radius: 12px; margin-top: 52px;
+      background: #FFFDF8; overflow: hidden;
+    }
+    .events-info-item {
+      padding: 28px 32px; display: flex; gap: 18px; align-items: flex-start;
+      border-right: 1px solid rgba(184,137,74,0.15);
+    }
+    .events-info-item:last-child { border-right: none; }
+    .events-info-icon {
+      width: 42px; height: 42px; flex-shrink: 0;
+      color: #B8894A;
+    }
+    .events-info-title {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: #B8894A; margin-bottom: 6px;
+    }
+    .events-info-desc { font-size: 13px; color: #5C4A3A; margin-bottom: 12px; line-height: 1.5; }
+    .events-info-link {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #2E221B; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px; transition: gap 0.2s;
+    }
+    .events-info-link:hover { gap: 10px; color: #B8894A; }
+
+    @keyframes slideUpIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== Faculty / Our Gurus Section ===== */
+    .faculty-section {
+      width: 100%;
+      padding: 80px 80px;
+      background-color: #F6F0E6;
+    }
+
+    .faculty-container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .faculty-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .faculty-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: #B8894A;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .faculty-label svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .faculty-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 62px;
+      font-weight: 600;
+      color: #2E221B;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+
+    .faculty-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .faculty-divider::before,
+    .faculty-divider::after {
+      content: '';
+      display: block;
+      width: 70px;
+      height: 1px;
+      background: #B8894A;
+    }
+
+    .faculty-divider svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .faculty-subtitle {
+      font-size: 16px;
+      color: #5C4A3A;
+      line-height: 1.65;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .faculty-carousel-outer {
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto 28px;
+    }
+
+    .faculty-main-card {
+      display: grid;
+      grid-template-columns: 55fr 45fr;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(184, 137, 74, 0.2);
+      min-height: 480px;
+      background: #FFFDF8;
+    }
+
+    .faculty-img-panel {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .faculty-img-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .faculty-placeholder-img {
+      width: 100%;
+      min-height: 480px;
+      height: 100%;
+      background: linear-gradient(160deg, #2E221B 0%, #4B3427 50%, #6B4B35 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 96px;
+      font-weight: 600;
+      color: rgba(184, 137, 74, 0.35);
+      letter-spacing: -2px;
+      user-select: none;
+    }
+
+    .faculty-content-panel {
+      padding: 48px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #FFFDF8;
+    }
+
+    .faculty-content-panel .faculty-lotus-icon {
+      width: 22px;
+      height: 22px;
+      margin-bottom: 18px;
+    }
+
+    .guru-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      font-weight: 600;
+      color: #2E221B;
+      line-height: 1.1;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .guru-role {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: #B8894A;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .guru-bio {
+      font-size: 14px;
+      color: #5C4A3A;
+      line-height: 1.8;
+      margin-bottom: 22px;
+    }
+
+    .guru-divider-line {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(to right, rgba(184, 137, 74, 0.5), transparent);
+      margin-bottom: 18px;
+    }
+
+    .guru-specs-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: #B8894A;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .guru-specs-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 12px;
+    }
+
+    .guru-spec-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #4B3427;
+      line-height: 1.4;
+    }
+
+    .guru-spec-item svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+
+    .guru-view-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 26px;
+      background-color: #B8894A;
+      color: #FFFDF8;
+      border: none;
+      border-radius: 4px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      align-self: flex-start;
+      margin-top: auto;
+    }
+
+    .guru-view-btn:hover {
+      background-color: #6B1F2B;
+    }
+
+    .faculty-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #FFFDF8;
+      border: 1px solid rgba(184, 137, 74, 0.35);
+      color: #B8894A;
+      font-size: 22px;
+      font-weight: 300;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+      z-index: 10;
+      line-height: 1;
+    }
+
+    .faculty-arrow:hover {
+      background: #B8894A;
+      color: #FFFDF8;
+      border-color: #B8894A;
+    }
+
+    .faculty-arrow.prev {
+      left: -62px;
+    }
+
+    .faculty-arrow.next {
+      right: -62px;
+    }
+
+    .faculty-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 24px 0 36px;
+    }
+
+    .faculty-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(184, 137, 74, 0.3);
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      padding: 0;
+    }
+
+    .faculty-dot.active {
+      background: #B8894A;
+      width: 24px;
+      border-radius: 4px;
+    }
+
+    .faculty-thumbs {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      padding-bottom: 4px;
+    }
+
+    .faculty-thumb {
+      flex: 1;
+      min-width: 0;
+      border-radius: 8px;
+      border: 1px solid rgba(184, 137, 74, 0.2);
+      cursor: pointer;
+      overflow: hidden;
+      background: #FFFDF8;
+      transition: all 0.25s ease;
+    }
+
+    .faculty-thumb:hover {
+      border-color: rgba(184, 137, 74, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .faculty-thumb.active {
+      border: 2px solid #B8894A;
+    }
+
+    .faculty-thumb img {
+      width: 100%;
+      height: 78px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .faculty-thumb-placeholder-img {
+      width: 100%;
+      height: 78px;
+      background: linear-gradient(160deg, #2E221B 0%, #4B3427 60%, #6B4B35 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: rgba(184, 137, 74, 0.4);
+      user-select: none;
+    }
+
+    .faculty-thumb-name {
+      font-size: 10px;
+      font-weight: 600;
+      color: #2E221B;
+      padding: 7px 8px 0;
+      line-height: 1.3;
+    }
+
+    .faculty-thumb-cat {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #B8894A;
+      text-transform: uppercase;
+      padding: 2px 8px 6px;
+    }
+
+    /* Faculty Modal */
+    .faculty-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 18, 10, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .faculty-modal-overlay.open {
+      display: flex;
+    }
+
+    .faculty-modal-box {
+      background: #FFFDF8;
+      border-radius: 16px;
+      max-width: 920px;
+      width: 100%;
+      max-height: 88vh;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      position: relative;
+      border: 1px solid rgba(184, 137, 74, 0.25);
+    }
+
+    .faculty-modal-img {
+      width: 100%;
+      height: 100%;
+      min-height: 520px;
+      object-fit: cover;
+      display: block;
+      border-radius: 16px 0 0 16px;
+    }
+
+    .faculty-modal-placeholder-img {
+      width: 100%;
+      min-height: 520px;
+      background: linear-gradient(160deg, #2E221B 0%, #4B3427 50%, #6B4B35 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 80px;
+      font-weight: 600;
+      color: rgba(184, 137, 74, 0.3);
+      border-radius: 16px 0 0 16px;
+      user-select: none;
+    }
+
+    .faculty-modal-content {
+      padding: 48px 44px;
+      overflow-y: auto;
+    }
+
+    .faculty-modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(46, 34, 27, 0.08);
+      border: 1px solid rgba(184, 137, 74, 0.3);
+      color: #2E221B;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      z-index: 10;
+    }
+
+    .faculty-modal-close:hover {
+      background: #2E221B;
+      color: #F6F0E6;
+    }
+
+    .modal-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px;
+      font-weight: 600;
+      color: #2E221B;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .modal-role {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: #B8894A;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .modal-divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(to right, #B8894A, rgba(184, 137, 74, 0.1));
+      margin-bottom: 20px;
+    }
+
+    .modal-bio {
+      font-size: 14px;
+      color: #5C4A3A;
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    .modal-section-title {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: #B8894A;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      margin-top: 24px;
+    }
+
+    .modal-achievements-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 8px;
+    }
+
+    .modal-achievement-item {
+      font-size: 13px;
+      color: #4B3427;
+      line-height: 1.6;
+      padding: 8px 0 8px 20px;
+      border-bottom: 1px solid rgba(184, 137, 74, 0.12);
+      position: relative;
+    }
+
+    .modal-achievement-item:last-child {
+      border-bottom: none;
+    }
+
+    .modal-achievement-item::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      color: #B8894A;
+      font-size: 9px;
+    }
+
+    .modal-specs-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 12px;
+    }
+
+    .modal-spec-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #4B3427;
+      line-height: 1.4;
+    }
+
+    .modal-spec-item svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .hero-content {
+        padding-left: 60px;
+      }
+
+      nav {
+        padding: 0 60px;
+      }
+
+      .hero-headline {
+        font-size: 56px;
+      }
+
+      .about-section,
+      .values-section {
+        padding: 100px 60px;
+      }
+
+      .about-container {
+        gap: 80px;
+      }
+
+      .about-heading {
+        font-size: 56px;
+      }
+
+      .values-grid {
+        gap: 40px;
+      }
+
+      .value-icon {
+        width: 100px;
+        height: 100px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-content {
+        padding-left: 24px;
+        padding-right: 24px;
+        max-width: 100%;
+      }
+
+      nav {
+        padding: 0 24px;
+        height: 70px;
+      }
+
+      .nav-center {
+        display: none;
+      }
+
+      .hero-headline {
+        font-size: 40px;
+      }
+
+      .hero-subtext {
+        font-size: 16px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .about-section,
+      .values-section {
+        padding: 80px 24px;
+      }
+
+      .about-container {
+        grid-template-columns: 1fr;
+        gap: 60px;
+      }
+
+      .about-heading {
+        font-size: 40px;
+      }
+
+      .about-body {
+        font-size: 18px;
+      }
+
+      .about-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .values-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+
+      .value-item {
+        text-align: left;
+      }
+
+      .value-icon {
+        margin-left: 0;
+      }
+
+      .value-title {
+        text-align: left;
+      }
+
+      .value-description {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .values-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+    /* ===== Contact Section ===== */
+    .contact-section {
+      width: 100%; padding: 80px 80px;
+      background-color: #2E221B; position: relative; overflow: hidden;
+    }
+    .contact-section::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: radial-gradient(ellipse at 20% 50%, rgba(184,137,74,0.08) 0%, transparent 60%),
+                        radial-gradient(ellipse at 80% 50%, rgba(107,31,43,0.1) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .contact-container { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+    .contact-header { text-align: center; margin-bottom: 56px; }
+    .contact-label {
+      display: flex; align-items: center; justify-content: center;
+      gap: 14px; font-size: 12px; font-weight: 600;
+      letter-spacing: 0.22em; color: #B8894A;
+      text-transform: uppercase; margin-bottom: 20px;
+    }
+    .contact-label::before, .contact-label::after {
+      content: ''; display: block; width: 60px; height: 1px; background: #B8894A;
+    }
+    .contact-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 56px; font-weight: 600; color: #F6F0E6;
+      line-height: 1.1; margin-bottom: 16px; letter-spacing: -0.5px;
+    }
+    .contact-subtitle {
+      font-size: 16px; color: rgba(246,240,230,0.6);
+      line-height: 1.65; max-width: 540px; margin: 0 auto;
+    }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 20px; }
+    .contact-info-card {
+      display: flex; gap: 18px; align-items: flex-start;
+      padding: 22px 26px;
+      background: rgba(246,240,230,0.04);
+      border: 1px solid rgba(184,137,74,0.18); border-radius: 10px;
+    }
+    .contact-info-icon {
+      width: 42px; height: 42px; flex-shrink: 0;
+      background: rgba(184,137,74,0.1); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; color: #B8894A;
+    }
+    .contact-info-icon svg { width: 18px; height: 18px; }
+    .contact-info-title {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: #B8894A; margin-bottom: 6px;
+    }
+    .contact-info-text { font-size: 14px; color: rgba(246,240,230,0.75); line-height: 1.6; }
+    .contact-form-card {
+      background: rgba(246,240,230,0.05);
+      border: 1px solid rgba(184,137,74,0.2);
+      border-radius: 12px; padding: 36px 32px;
+    }
+    .contact-form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px; font-weight: 600; color: #F6F0E6; margin-bottom: 24px;
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 7px; }
+    .form-group label {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: rgba(184,137,74,0.9);
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      background: rgba(246,240,230,0.06); border: 1px solid rgba(184,137,74,0.25);
+      border-radius: 6px; padding: 11px 14px;
+      font-family: 'Inter', sans-serif; font-size: 14px; color: #F6F0E6;
+      outline: none; transition: border-color 0.25s; width: 100%;
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(246,240,230,0.28); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #B8894A; }
+    .form-group select option { background: #2E221B; color: #F6F0E6; }
+    .form-group textarea { resize: vertical; min-height: 96px; }
+    .btn-send {
+      padding: 13px 32px; background: #B8894A; color: #FFFDF8;
+      border: none; border-radius: 6px; font-family: 'Inter', sans-serif;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; transition: background 0.25s; align-self: flex-start; margin-top: 4px;
+    }
+    .btn-send:hover { background: #6B1F2B; }
+
+    /* ===== Footer ===== */
+    .site-footer { width: 100%; background-color: #1C140F; padding: 64px 80px 32px; }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px; margin-bottom: 48px;
+      padding-bottom: 48px; border-bottom: 1px solid rgba(184,137,74,0.15);
+    }
+    .footer-brand-logo {
+      width: 46px; height: 46px;
+      background: linear-gradient(135deg, #B8894A 0%, #D4B06A 100%);
+      border-radius: 4px; display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 700;
+      color: #F6F0E6; letter-spacing: -1px; margin-bottom: 16px;
+    }
+    .footer-brand-desc {
+      font-size: 14px; color: rgba(246,240,230,0.45);
+      line-height: 1.75; max-width: 260px; margin-bottom: 22px;
+    }
+    .footer-social { display: flex; gap: 9px; }
+    .footer-social-btn {
+      width: 34px; height: 34px; border-radius: 6px;
+      background: rgba(184,137,74,0.1); border: 1px solid rgba(184,137,74,0.2);
+      display: flex; align-items: center; justify-content: center;
+      color: #B8894A; cursor: pointer; transition: all 0.2s; text-decoration: none;
+    }
+    .footer-social-btn:hover { background: #B8894A; color: #1C140F; }
+    .footer-social-btn svg { width: 15px; height: 15px; }
+    .footer-col-title {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: #B8894A; margin-bottom: 18px;
+    }
+    .footer-links { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+    .footer-links a { font-size: 14px; color: rgba(246,240,230,0.5); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: #F6F0E6; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; }
+    .footer-copy { font-size: 13px; color: rgba(246,240,230,0.3); }
+    .footer-bottom-links { display: flex; gap: 24px; }
+    .footer-bottom-links a { font-size: 12px; color: rgba(246,240,230,0.3); text-decoration: none; transition: color 0.2s; }
+    .footer-bottom-links a:hover { color: rgba(246,240,230,0.65); }
+
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .contact-section { padding: 60px 24px; }
+      .site-footer { padding: 48px 24px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav id="navbar">
+    <div class="nav-logo">
+      <div class="nav-logo-placeholder">A&S</div>
+    </div>
+    <div class="nav-center">
+      <a href="#home">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#programs">Programs</a>
+      <a href="#faculty">Faculty</a>
+      <a href="#events">Events</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <button class="btn-enroll">Enroll Now</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <!-- Carousel Background -->
+    <div class="carousel-container">
+      <div class="carousel-slide active">
+        <img src="assets/hero-veena.jpg" alt="Saraswati Veena - Indian Classical Music">
+      </div>
+      <div class="carousel-slide">
+        <img src="assets/hero-tabla.jpg" alt="Mridangam and Tabla - Percussion Instruments">
+      </div>
+      <div class="carousel-slide">
+        <img src="assets/hero-flute.jpg" alt="Bamboo Flute - Wind Instrument">
+      </div>
+    </div>
+
+    <!-- Hero Content Overlay -->
+    <div class="hero-content">
+      <div class="hero-label">ARTS • CULTURE • TRADITION</div>
+      <div class="hero-divider"></div>
+      <h1 class="hero-headline">Preserving Tradition.<br><span class="highlight">Inspiring Generations.</span></h1>
+      <p class="hero-subtext">Nurturing young minds through Indian Classical Music, Dance and Fine Arts through discipline, creativity and joyful learning.</p>
+      <div class="hero-buttons">
+        <button class="btn-primary">Explore Programs</button>
+        <button class="btn-secondary">Book a Trial Class</button>
+      </div>
+    </div>
+
+    <!-- Carousel Dots -->
+    <div class="carousel-dots">
+      <span class="dot active" data-index="0"></span>
+      <span class="dot" data-index="1"></span>
+      <span class="dot" data-index="2"></span>
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section class="about-section" id="about">
+    <div class="about-container">
+      <!-- Left Content -->
+      <div class="about-content">
+        <div class="section-label">
+          <svg class="lotus-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z" fill="#B8894A" opacity="0.7"/>
+            <circle cx="12" cy="12" r="3" fill="#B8894A"/>
+          </svg>
+          ABOUT ARTS & SMILE
+        </div>
+
+        <h2 class="about-heading">
+          <span class="dark">A Home for Arts.</span>
+          <span class="maroon">A Heart for Culture.</span>
+        </h2>
+
+        <div class="divider"></div>
+
+        <div class="about-body">
+          <p>Arts & Smile is a nurturing space where passion meets purpose.</p>
+          <p>For over a decade, we have been dedicated to preserving the richness of Indian Classical Arts while inspiring young minds to explore, express and excel.</p>
+          <p>Our journey is rooted in discipline, guided by values, and driven by the joy of seeing every student grow with confidence and grace.</p>
+        </div>
+
+        <div class="about-buttons">
+          <button class="btn-know-story">Know Our Story</button>
+          <a href="#" class="link-explore">Explore Programs →</a>
+        </div>
+      </div>
+
+      <!-- Right Image -->
+      <div class="about-image-container">
+        <img src="assets/about-image.jpg" alt="Arts & Smile - Cultural Heritage" class="about-image">
+      </div>
+    </div>
+  </section>
+
+  <!-- Values Section -->
+  <section class="values-section">
+    <div class="values-container">
+      <div class="values-grid">
+        <!-- Tradition -->
+        <div class="value-item">
+          <div class="value-icon">
+            <!-- Kalash (sacred pot) -->
+            <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#B8894A" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Coconut -->
+              <circle cx="40" cy="10" r="5.5" stroke-width="1.8"/>
+              <!-- Three mango leaves -->
+              <path d="M34 15 C29 9 31 4 35 4 C32 8 32 12 34 15" stroke-width="1.4"/>
+              <path d="M40 15 C40 8 40 3 40 2" stroke-width="1.4"/>
+              <path d="M46 15 C51 9 49 4 45 4 C48 8 48 12 46 15" stroke-width="1.4"/>
+              <!-- Wide rim / mouth -->
+              <ellipse cx="40" cy="18" rx="10" ry="3" stroke-width="1.6"/>
+              <!-- Neck -->
+              <line x1="33" y1="18" x2="31" y2="24" stroke-width="1.6"/>
+              <line x1="47" y1="18" x2="49" y2="24" stroke-width="1.6"/>
+              <!-- Pot body -->
+              <path d="M31 24 C15 29 10 48 16 61 C20 70 29 73 40 73 C51 73 60 70 64 61 C70 48 65 29 49 24 Z" stroke-width="2"/>
+              <!-- Horizontal decorative band -->
+              <path d="M18 52 Q40 58 62 52" stroke-width="1.2"/>
+              <!-- Three auspicious dots -->
+              <circle cx="34" cy="43" r="2.2" fill="#B8894A" stroke="none"/>
+              <circle cx="40" cy="45" r="2.2" fill="#B8894A" stroke="none"/>
+              <circle cx="46" cy="43" r="2.2" fill="#B8894A" stroke="none"/>
+              <!-- Base -->
+              <path d="M28 73 Q40 78 52 73" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3 class="value-title">TRADITION</h3>
+          <p class="value-description">Rooted in the timeless legacy of Indian Classical Arts.</p>
+        </div>
+
+        <!-- Excellence -->
+        <div class="value-item">
+          <div class="value-icon">
+            <!-- Saraswati Veena -->
+            <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#B8894A" stroke-linecap="round">
+              <!-- Large gourd / main tumba -->
+              <circle cx="20" cy="62" r="14" stroke-width="2"/>
+              <!-- Inner decorative ring on gourd -->
+              <circle cx="20" cy="62" r="6.5" stroke-width="1.2"/>
+              <circle cx="20" cy="62" r="2.5" fill="#B8894A" stroke="none" opacity="0.6"/>
+              <!-- Neck (thick diagonal dandi) -->
+              <line x1="30" y1="53" x2="64" y2="16" stroke-width="4" stroke-linecap="round"/>
+              <!-- Two strings parallel to neck -->
+              <line x1="27" y1="57" x2="61" y2="20" stroke-width="0.9" opacity="0.65"/>
+              <line x1="25" y1="59" x2="59" y2="22" stroke-width="0.9" opacity="0.65"/>
+              <!-- Small gourd / chikka tumba at top -->
+              <ellipse cx="66" cy="13" rx="9" ry="6.5" transform="rotate(-45 66 13)" stroke-width="1.6"/>
+              <!-- Fret position markers on neck -->
+              <circle cx="44" cy="40" r="2.2" fill="#B8894A" stroke="none"/>
+              <circle cx="51" cy="33" r="2.2" fill="#B8894A" stroke="none"/>
+              <circle cx="57" cy="27" r="2.2" fill="#B8894A" stroke="none"/>
+            </svg>
+          </div>
+          <h3 class="value-title">EXCELLENCE</h3>
+          <p class="value-description">Committed to the highest standards of teaching and learning.</p>
+        </div>
+
+        <!-- Creativity -->
+        <div class="value-item">
+          <div class="value-icon">
+            <!-- Peacock with spread tail -->
+            <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#B8894A" stroke-linecap="round">
+              <!-- 7 tail feather shafts radiating upward -->
+              <line x1="40" y1="58" x2="8" y2="36" stroke-width="1.2"/>
+              <line x1="40" y1="58" x2="18" y2="18" stroke-width="1.2"/>
+              <line x1="40" y1="58" x2="31" y2="10" stroke-width="1.2"/>
+              <line x1="40" y1="58" x2="40" y2="8" stroke-width="1.2"/>
+              <line x1="40" y1="58" x2="49" y2="10" stroke-width="1.2"/>
+              <line x1="40" y1="58" x2="62" y2="18" stroke-width="1.2"/>
+              <line x1="40" y1="58" x2="72" y2="36" stroke-width="1.2"/>
+              <!-- Eye spots at feather tips -->
+              <circle cx="8" cy="36" r="4" stroke-width="1.3"/>
+              <circle cx="8" cy="36" r="1.8" fill="#B8894A" stroke="none" opacity="0.7"/>
+              <circle cx="18" cy="18" r="4" stroke-width="1.3"/>
+              <circle cx="18" cy="18" r="1.8" fill="#B8894A" stroke="none" opacity="0.7"/>
+              <circle cx="31" cy="10" r="4" stroke-width="1.3"/>
+              <circle cx="31" cy="10" r="1.8" fill="#B8894A" stroke="none" opacity="0.7"/>
+              <circle cx="40" cy="8" r="4" stroke-width="1.3"/>
+              <circle cx="40" cy="8" r="1.8" fill="#B8894A" stroke="none" opacity="0.7"/>
+              <circle cx="49" cy="10" r="4" stroke-width="1.3"/>
+              <circle cx="49" cy="10" r="1.8" fill="#B8894A" stroke="none" opacity="0.7"/>
+              <circle cx="62" cy="18" r="4" stroke-width="1.3"/>
+              <circle cx="62" cy="18" r="1.8" fill="#B8894A" stroke="none" opacity="0.7"/>
+              <circle cx="72" cy="36" r="4" stroke-width="1.3"/>
+              <circle cx="72" cy="36" r="1.8" fill="#B8894A" stroke="none" opacity="0.7"/>
+              <!-- Curved arc connecting tips -->
+              <path d="M8 36 Q16 8 40 5 Q64 8 72 36" stroke-width="1" opacity="0.5"/>
+              <!-- Body (drawn after feathers so it overlaps cleanly) -->
+              <ellipse cx="40" cy="63" rx="10" ry="7" stroke-width="1.8"/>
+              <!-- Neck -->
+              <path d="M38 57 Q36 51 40 47" stroke-width="1.6"/>
+              <!-- Head -->
+              <circle cx="41" cy="43" r="4.5" stroke-width="1.6"/>
+              <!-- Crown crest -->
+              <line x1="39" y1="39" x2="37" y2="34" stroke-width="1.2"/>
+              <line x1="41" y1="39" x2="41" y2="33" stroke-width="1.2"/>
+              <line x1="43" y1="39" x2="45" y2="34" stroke-width="1.2"/>
+              <circle cx="37" cy="33" r="1.2" fill="#B8894A" stroke="none"/>
+              <circle cx="41" cy="32" r="1.2" fill="#B8894A" stroke="none"/>
+              <circle cx="45" cy="33" r="1.2" fill="#B8894A" stroke="none"/>
+              <!-- Legs -->
+              <line x1="36" y1="70" x2="33" y2="77" stroke-width="1.5"/>
+              <line x1="44" y1="70" x2="47" y2="77" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3 class="value-title">CREATIVITY</h3>
+          <p class="value-description">Encouraging expression, innovation and artistic exploration.</p>
+        </div>
+
+        <!-- Community -->
+        <div class="value-item">
+          <div class="value-icon">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <!-- Three people -->
+              <!-- Left person -->
+              <circle cx="30" cy="18" r="6" fill="none" stroke="#B8894A" stroke-width="2"/>
+              <path d="M30 24 L30 38" stroke="#B8894A" stroke-width="2" stroke-linecap="round"/>
+              <path d="M25 30 L35 30" stroke="#B8894A" stroke-width="2" stroke-linecap="round"/>
+              <path d="M30 38 L22 50" stroke="#B8894A" stroke-width="2" stroke-linecap="round"/>
+              <path d="M30 38 L38 50" stroke="#B8894A" stroke-width="2" stroke-linecap="round"/>
+              <!-- Center person (taller) -->
+              <circle cx="50" cy="15" r="6" fill="none" stroke="#B8894A" stroke-width="2"/>
+              <path d="M50 21 L50 40" stroke="#B8894A" stroke-width="2" stroke-linecap="round"/>
+              <path d="M42 28 L58 28" stroke="#B8894A" stroke-width="2" stroke-linecap="round"/>
+              <path d="M50 40 L40 52" stroke="#B8894A" stroke-width="2" stroke-linecap="round"/>
+              <path d="M50 40 L60 52" stroke="#B8894A" stroke-width="2" stroke-linecap="round"/>
+              <!-- Right person -->
+              <circle cx="70" cy="18" r="6" fill="none" stroke="#B8894A" stroke-width="2"/>
+              <path d="M70 24 L70 38" stroke="#B8894A" stroke-width="2" stroke-linecap="round"/>
+              <path d="M65 30 L75 30" stroke="#B8894A" stroke-width="2" stroke-linecap="round"/>
+              <path d="M70 38 L62 50" stroke="#B8894A" stroke-width="2" stroke-linecap="round"/>
+              <path d="M70 38 L78 50" stroke="#B8894A" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="value-title">COMMUNITY</h3>
+          <p class="value-description">Building a family that celebrates art, culture and togetherness.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs Section -->
+  <section class="programs-section" id="programs">
+    <div class="programs-container">
+
+      <!-- Header -->
+      <div class="programs-header">
+        <div class="programs-label">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z" fill="#B8894A" opacity="0.7"/>
+            <circle cx="12" cy="12" r="3" fill="#B8894A"/>
+          </svg>
+          OUR PROGRAMS
+        </div>
+        <h2 class="programs-title">Rooted in Tradition. Nurtured with Purpose.</h2>
+        <div class="programs-divider">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z" fill="#B8894A" opacity="0.6"/>
+            <circle cx="12" cy="12" r="3" fill="#B8894A"/>
+          </svg>
+        </div>
+        <p class="programs-subtitle">At Arts &amp; Smile, we offer a focused range of classes that preserve the richness of Indian heritage and inspire a lifelong journey in music and Vedic traditions.</p>
+      </div>
+
+      <div class="programs-grid">
+
+        <!-- Row 1: Carnatic Vocal (featured) -->
+        <div class="program-row-featured">
+          <img src="assets/program-vocal.jpg" alt="Carnatic Vocal" class="program-featured-img">
+          <div class="program-featured-content">
+            <div class="prog-meta">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z" fill="#B8894A" opacity="0.7"/>
+                <circle cx="12" cy="12" r="3" fill="#B8894A"/>
+              </svg>
+              <span class="prog-num">01</span>
+            </div>
+            <h3 class="prog-title">Carnatic Vocal</h3>
+            <p class="prog-desc">A journey into the soul of South Indian classical music. Our vocal training nurtures voice culture, raga bhava, and the art of expression with strong tradition and guidance.</p>
+            <!-- Lotus watermark -->
+            <svg class="prog-watermark" viewBox="0 0 100 100" fill="none" stroke="#B8894A" stroke-width="1.2">
+              <path d="M50 10 Q56 22 56 34 Q62 20 60 10 Z" /><path d="M50 10 Q44 22 44 34 Q38 20 40 10 Z" />
+              <path d="M78 22 Q80 35 74 45 Q86 38 88 26 Z" /><path d="M22 22 Q20 35 26 45 Q14 38 12 26 Z" />
+              <path d="M90 50 Q84 58 74 60 Q86 68 92 60 Z" /><path d="M10 50 Q16 58 26 60 Q14 68 8 60 Z" />
+              <path d="M78 78 Q68 82 56 80 Q66 90 76 86 Z" /><path d="M22 78 Q32 82 44 80 Q34 90 24 86 Z" />
+              <path d="M50 90 Q44 80 44 68 Q38 82 40 90 Z" /><path d="M50 90 Q56 80 56 68 Q62 82 60 90 Z" />
+              <circle cx="50" cy="50" r="12" /><circle cx="50" cy="50" r="5" fill="#B8894A" stroke="none" opacity="0.4"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Row 2: Three equal programs -->
+        <div class="program-row-three">
+          <div class="program-card">
+            <img src="assets/program-violin.jpg" alt="Violin" class="program-card-img">
+            <div class="program-card-content">
+              <div class="prog-meta">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z" fill="#B8894A" opacity="0.7"/>
+                  <circle cx="12" cy="12" r="3" fill="#B8894A"/>
+                </svg>
+                <span class="prog-num">02</span>
+              </div>
+              <h3 class="prog-title">Violin</h3>
+              <p class="prog-desc">Guided training in technique, tone and tradition to help students explore the melodic depth of Carnatic music.</p>
+            </div>
+          </div>
+          <div class="program-card">
+            <img src="assets/program-ghatam.jpg" alt="Ghatam" class="program-card-img">
+            <div class="program-card-content">
+              <div class="prog-meta">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z" fill="#B8894A" opacity="0.7"/>
+                  <circle cx="12" cy="12" r="3" fill="#B8894A"/>
+                </svg>
+                <span class="prog-num">03</span>
+              </div>
+              <h3 class="prog-title">Ghatam</h3>
+              <p class="prog-desc">Learn the art of ghatam in the true parampara tradition, blending rhythm, control and creativity.</p>
+            </div>
+          </div>
+          <div class="program-card">
+            <img src="assets/program-veda.jpg" alt="Veda & Heritage" class="program-card-img">
+            <div class="program-card-content">
+              <div class="prog-meta">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z" fill="#B8894A" opacity="0.7"/>
+                  <circle cx="12" cy="12" r="3" fill="#B8894A"/>
+                </svg>
+                <span class="prog-num">04</span>
+              </div>
+              <h3 class="prog-title">Veda &amp; Heritage</h3>
+              <p class="prog-desc">Connecting young minds to Vedic wisdom and our timeless heritage through meaningful learning and practice.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: Beyond the Scales -->
+        <div class="program-row-footer">
+          <img src="assets/program-scales.jpg" alt="Beyond the Scales" class="program-footer-img">
+          <div class="program-footer-content">
+            <div class="prog-meta">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z" fill="#B8894A" opacity="0.7"/>
+                <circle cx="12" cy="12" r="3" fill="#B8894A"/>
+              </svg>
+            </div>
+            <h3 class="prog-title">Beyond the Scales</h3>
+            <p class="prog-desc">A platform to go beyond regular classes — through workshops, lecture demonstrations, music camps and interactive sessions that inspire, connect and empower.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Faculty / Our Gurus Section -->
+  <section class="faculty-section" id="faculty">
+    <div class="faculty-container">
+
+      <!-- Section Header -->
+      <div class="faculty-header">
+        <div class="faculty-label">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z" fill="#B8894A" opacity="0.7"/>
+            <circle cx="12" cy="12" r="3" fill="#B8894A"/>
+          </svg>
+          OUR GURUS
+        </div>
+        <h2 class="faculty-title">Guided by Masters. Inspired by Tradition.</h2>
+        <div class="faculty-divider">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z" fill="#B8894A" opacity="0.6"/>
+            <circle cx="12" cy="12" r="3" fill="#B8894A"/>
+          </svg>
+        </div>
+        <p class="faculty-subtitle">Our faculty are seasoned artists and devoted teachers who carry forward the living legacy of Indian classical music and Vedic traditions with dedication and love.</p>
+      </div>
+
+      <!-- Carousel -->
+      <div class="faculty-carousel-outer">
+        <button class="faculty-arrow prev" id="guru-prev">&#8249;</button>
+        <div id="faculty-card"></div>
+        <button class="faculty-arrow next" id="guru-next">&#8250;</button>
+      </div>
+
+      <!-- Dots -->
+      <div class="faculty-dots" id="guru-dots"></div>
+
+      <!-- Thumbnail Strip -->
+      <div class="faculty-thumbs" id="guru-thumbs"></div>
+
+    </div>
+  </section>
+
+  <!-- Faculty Modal -->
+  <div class="faculty-modal-overlay" id="guru-modal">
+    <div class="faculty-modal-box">
+      <button class="faculty-modal-close" id="guru-modal-close">&#x2715;</button>
+      <div id="guru-modal-img"></div>
+      <div class="faculty-modal-content" id="guru-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ===== Events Section ===== -->
+  <section class="events-section" id="events">
+    <div class="events-container">
+      <div class="events-header">
+        <div class="events-label">EVENTS</div>
+        <h2 class="events-title">Celebrating Music. Connecting Souls.</h2>
+        <p class="events-subtitle">From intimate baithaks to grand concerts, workshops to collaborations – explore our upcoming events and be a part of the musical journey.</p>
+        <div class="events-divider">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z" fill="#B8894A" opacity="0.6"/>
+            <circle cx="12" cy="12" r="3" fill="#B8894A"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="events-tabs">
+        <button class="events-tab active" data-tab="upcoming">Upcoming Events</button>
+        <button class="events-tab" data-tab="past">Past Events</button>
+        <button class="events-tab" data-tab="workshops">Workshops</button>
+        <button class="events-tab" data-tab="collaborations">Collaborations</button>
+      </div>
+
+      <div class="events-carousel-outer">
+        <button class="events-arrow ev-prev" id="ev-prev">&#8249;</button>
+        <div class="events-carousel-track-wrap">
+          <div class="events-carousel-track" id="events-track">
+
+            <div class="event-card">
+              <div class="event-card-img-wrap">
+                <img src="assets/program-vocal.jpg" alt="Evening Concert">
+                <div class="event-date-badge"><span class="month">JUN</span><span class="day">15</span><span class="year">2024</span></div>
+              </div>
+              <div class="event-card-body">
+                <div class="event-title">Evening Concert</div>
+                <div class="event-subtitle">Carnatic Vocal Recital</div>
+                <div class="event-mini-divider"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z" fill="#B8894A" opacity="0.5"/><circle cx="12" cy="12" r="3" fill="#B8894A"/></svg></div>
+                <div class="event-meta">
+                  <div class="event-meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>6:30 PM Onwards</div>
+                  <div class="event-meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>The Arts &amp; Smile Auditorium</div>
+                </div>
+                <p class="event-desc">A soulful evening of Carnatic music featuring our senior vocal faculty.</p>
+                <a href="register.html" class="event-view-link">VIEW DETAILS →</a>
+              </div>
+            </div>
+
+            <div class="event-card">
+              <div class="event-card-img-wrap">
+                <img src="assets/program-violin.jpg" alt="Violin Ensemble">
+                <div class="event-date-badge"><span class="month">JUN</span><span class="day">22</span><span class="year">2024</span></div>
+              </div>
+              <div class="event-card-body">
+                <div class="event-title">Violin Ensemble</div>
+                <div class="event-subtitle">A Celebration of Harmony</div>
+                <div class="event-mini-divider"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z" fill="#B8894A" opacity="0.5"/><circle cx="12" cy="12" r="3" fill="#B8894A"/></svg></div>
+                <div class="event-meta">
+                  <div class="event-meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>5:00 PM Onwards</div>
+                  <div class="event-meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>The Arts &amp; Smile Auditorium</div>
+                </div>
+                <p class="event-desc">An ensemble performance by our violin students and faculty.</p>
+                <a href="register.html" class="event-view-link">VIEW DETAILS →</a>
+              </div>
+            </div>
+
+            <div class="event-card">
+              <div class="event-card-img-wrap">
+                <img src="assets/program-ghatam.jpg" alt="Rhythms of Tradition">
+                <div class="event-date-badge"><span class="month">JUL</span><span class="day">05</span><span class="year">2024</span></div>
+              </div>
+              <div class="event-card-body">
+                <div class="event-title">Rhythms of Tradition</div>
+                <div class="event-subtitle">Ghatam Solo by Sri N. Rajaraman</div>
+                <div class="event-mini-divider"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z" fill="#B8894A" opacity="0.5"/><circle cx="12" cy="12" r="3" fill="#B8894A"/></svg></div>
+                <div class="event-meta">
+                  <div class="event-meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>6:00 PM Onwards</div>
+                  <div class="event-meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>The Arts &amp; Smile Auditorium</div>
+                </div>
+                <p class="event-desc">Experience the captivating sounds of ghatam in an intimate solo concert.</p>
+                <a href="register.html" class="event-view-link">VIEW DETAILS →</a>
+              </div>
+            </div>
+
+            <div class="event-card">
+              <div class="event-card-img-wrap">
+                <img src="assets/program-veda.jpg" alt="Veda Parayanam">
+                <div class="event-date-badge"><span class="month">JUL</span><span class="day">12</span><span class="year">2024</span></div>
+              </div>
+              <div class="event-card-body">
+                <div class="event-title">Veda Parayanam</div>
+                <div class="event-subtitle">Sacred Chants</div>
+                <div class="event-mini-divider"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z" fill="#B8894A" opacity="0.5"/><circle cx="12" cy="12" r="3" fill="#B8894A"/></svg></div>
+                <div class="event-meta">
+                  <div class="event-meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>7:00 AM Onwards</div>
+                  <div class="event-meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>The Arts &amp; Smile Auditorium</div>
+                </div>
+                <p class="event-desc">A spiritual morning of Vedic chants by our Veda faculty and students.</p>
+                <a href="register.html" class="event-view-link">VIEW DETAILS →</a>
+              </div>
+            </div>
+
+            <div class="event-card">
+              <div class="event-card-img-wrap">
+                <img src="assets/program-scales.jpg" alt="Music Workshop">
+                <div class="event-date-badge"><span class="month">AUG</span><span class="day">03</span><span class="year">2024</span></div>
+              </div>
+              <div class="event-card-body">
+                <div class="event-title">Music Workshop</div>
+                <div class="event-subtitle">Beyond the Scales</div>
+                <div class="event-mini-divider"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z" fill="#B8894A" opacity="0.5"/><circle cx="12" cy="12" r="3" fill="#B8894A"/></svg></div>
+                <div class="event-meta">
+                  <div class="event-meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>10:00 AM Onwards</div>
+                  <div class="event-meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>The Arts &amp; Smile Auditorium</div>
+                </div>
+                <p class="event-desc">An interactive workshop on music theory and raga exploration for all levels.</p>
+                <a href="register.html" class="event-view-link">VIEW DETAILS →</a>
+              </div>
+            </div>
+
+            <div class="event-card">
+              <div class="event-card-img-wrap">
+                <img src="assets/hero-veena.jpg" alt="Annual Arangetram">
+                <div class="event-date-badge"><span class="month">AUG</span><span class="day">18</span><span class="year">2024</span></div>
+              </div>
+              <div class="event-card-body">
+                <div class="event-title">Annual Arangetram</div>
+                <div class="event-subtitle">Students' Debut Concert</div>
+                <div class="event-mini-divider"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z" fill="#B8894A" opacity="0.5"/><circle cx="12" cy="12" r="3" fill="#B8894A"/></svg></div>
+                <div class="event-meta">
+                  <div class="event-meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>4:00 PM Onwards</div>
+                  <div class="event-meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>The Arts &amp; Smile Auditorium</div>
+                </div>
+                <p class="event-desc">Celebrate our students' journey as they take the stage for their debut performance.</p>
+                <a href="register.html" class="event-view-link">VIEW DETAILS →</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <button class="events-arrow ev-next" id="ev-next">&#8250;</button>
+      </div>
+
+      <div class="events-dots" id="events-dots">
+        <span class="events-dot active"></span>
+        <span class="events-dot"></span>
+        <span class="events-dot"></span>
+        <span class="events-dot"></span>
+        <span class="events-dot"></span>
+        <span class="events-dot"></span>
+      </div>
+
+      <div class="events-info-bar">
+        <div class="events-info-item">
+          <div class="events-info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:42px;height:42px;">
+              <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </div>
+          <div>
+            <div class="events-info-title">STAY UPDATED</div>
+            <div class="events-info-desc">Subscribe to our newsletter and never miss an update.</div>
+            <a href="#contact" class="events-info-link">SUBSCRIBE →</a>
+          </div>
+        </div>
+        <div class="events-info-item">
+          <div class="events-info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:42px;height:42px;">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div>
+            <div class="events-info-title">HOST AN EVENT</div>
+            <div class="events-info-desc">Looking to collaborate or host a cultural event with us?</div>
+            <a href="#contact" class="events-info-link">GET IN TOUCH →</a>
+          </div>
+        </div>
+        <div class="events-info-item">
+          <div class="events-info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:42px;height:42px;">
+              <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/>
+            </svg>
+          </div>
+          <div>
+            <div class="events-info-title">TICKETS &amp; BOOKINGS</div>
+            <div class="events-info-desc">Book your seats for our upcoming events and concerts.</div>
+            <a href="register.html" class="events-info-link">BOOK NOW →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== Contact Section ===== -->
+  <section class="contact-section" id="contact">
+    <div class="contact-container">
+      <div class="contact-header">
+        <div class="contact-label">CONTACT US</div>
+        <h2 class="contact-title">Get in Touch With Us</h2>
+        <p class="contact-subtitle">We'd love to hear from you. Whether you want to enroll, collaborate, or simply know more about our programs.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-info-card">
+            <div class="contact-info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div>
+              <div class="contact-info-title">VISIT US</div>
+              <div class="contact-info-text">Arts &amp; Smile Foundation<br>Bangalore, Karnataka, India</div>
+            </div>
+          </div>
+          <div class="contact-info-card">
+            <div class="contact-info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.36 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.27 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.36 6.36l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+            <div>
+              <div class="contact-info-title">CALL US</div>
+              <div class="contact-info-text">+91 98765 43210<br>Mon – Sat, 9 AM – 7 PM</div>
+            </div>
+          </div>
+          <div class="contact-info-card">
+            <div class="contact-info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div>
+              <div class="contact-info-title">EMAIL US</div>
+              <div class="contact-info-text">info@artsandsmile.com<br>admissions@artsandsmile.com</div>
+            </div>
+          </div>
+          <div class="contact-info-card">
+            <div class="contact-info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div>
+              <div class="contact-info-title">CLASS TIMINGS</div>
+              <div class="contact-info-text">Weekdays: 4 PM – 8 PM<br>Weekends: 8 AM – 1 PM</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <div class="contact-form-title">Send us a Message</div>
+          <form class="contact-form" onsubmit="handleContactForm(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" placeholder="Your first name" required>
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" placeholder="Your last name">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="your@email.com" required>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" placeholder="+91 00000 00000">
+            </div>
+            <div class="form-group">
+              <label>Subject</label>
+              <select>
+                <option value="">Select a topic</option>
+                <option>Admissions &amp; Enrollment</option>
+                <option>Program Information</option>
+                <option>Event Bookings</option>
+                <option>Host an Event</option>
+                <option>General Inquiry</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea placeholder="Tell us how we can help..."></textarea>
+            </div>
+            <button type="submit" class="btn-send">SEND MESSAGE →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-logo">A&amp;S</div>
+        <p class="footer-brand-desc">Nurturing young minds through Indian Classical Music, Dance and Fine Arts — through discipline, creativity and joyful learning.</p>
+        <div class="footer-social">
+          <a href="#" class="footer-social-btn" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" class="footer-social-btn" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="footer-social-btn" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-2C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 2A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon fill="#1C140F" points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">QUICK LINKS</div>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#faculty">Our Gurus</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">PROGRAMS</div>
+        <ul class="footer-links">
+          <li><a href="#programs">Carnatic Vocal</a></li>
+          <li><a href="#programs">Violin</a></li>
+          <li><a href="#programs">Ghatam</a></li>
+          <li><a href="#programs">Veda &amp; Heritage</a></li>
+          <li><a href="#programs">Beyond the Scales</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">ENROLL</div>
+        <ul class="footer-links">
+          <li><a href="register.html">Register Now</a></li>
+          <li><a href="register.html">Book a Trial Class</a></li>
+          <li><a href="#events">Upcoming Events</a></li>
+          <li><a href="#contact">Get in Touch</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2024 Arts &amp; Smile Foundation. All rights reserved.</div>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Carousel functionality
+    const slides = document.querySelectorAll('.carousel-slide');
+    const dots = document.querySelectorAll('.dot');
+    let currentSlide = 0;
+    const autoPlayInterval = 5000; // 5 seconds
+
+    function showSlide(index) {
+      slides.forEach(slide => slide.classList.remove('active'));
+      dots.forEach(dot => dot.classList.remove('active'));
+      
+      slides[index].classList.add('active');
+      dots[index].classList.add('active');
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    // Auto-play carousel
+    let autoPlayTimer = setInterval(nextSlide, autoPlayInterval);
+
+    // Manual dot click
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        clearInterval(autoPlayTimer);
+        currentSlide = index;
+        showSlide(currentSlide);
+        autoPlayTimer = setInterval(nextSlide, autoPlayInterval);
+      });
+    });
+
+    // Sticky navigation + active link on scroll
+    const navbar = document.getElementById('navbar');
+    const navLinks = document.querySelectorAll('.nav-center a');
+    const sections = document.querySelectorAll('section[id]');
+
+    function updateNav() {
+      const scrollPos = window.scrollY + 120;
+      if (window.scrollY > 50) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+
+      let current = '';
+      sections.forEach(section => {
+        if (scrollPos >= section.offsetTop) current = section.id;
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+      });
+    }
+
+    window.addEventListener('scroll', updateNav);
+    updateNav();
+
+    /* ===== Faculty / Our Gurus Carousel ===== */
+    const gurus = [
+      {
+        name: 'Sri Murali Bhat',
+        role: 'Founder & Carnatic Vocal Faculty',
+        category: 'VOCAL',
+        image: null,
+        thumb: null,
+        bio: 'A distinguished Carnatic vocalist, educator, and visionary founder of Arts & Smile Foundation. With decades of teaching and performing experience, he is dedicated to nurturing young talent and preserving our musical heritage.',
+        fullBio: 'Sri Murali Bhat is a master Carnatic vocalist with over 30 years of performing and teaching experience. His unique pedagogy blends traditional guru-shishya parampara with a nurturing, accessible approach, making classical music meaningful and joyful for every student. He has trained hundreds of students who have gone on to perform at major sabhas across India.',
+        specs: ['Carnatic Vocal', 'Manodharma & Concert Training', 'Bhajans & Devotional Music', 'Music Education & Mentorship'],
+        achievements: ['Performed at Margazhi Sangeetha Sabha, Chennai', 'Recipient of Sangeetha Ratna Award', 'Trained 500+ students across all levels', 'Collaborations with All India Radio & Doordarshan']
+      },
+      {
+        name: 'Sri Manoj Kumar',
+        role: 'Carnatic Vocal Faculty',
+        category: 'VOCAL',
+        image: null,
+        thumb: null,
+        bio: 'A gifted Carnatic vocalist trained in the traditional guru-shishya parampara, bringing depth, clarity, and devotion to every performance and class.',
+        fullBio: 'Sri Manoj Kumar carries the torch of the guru-shishya tradition with sincerity and artistic depth. His performances and classes are marked by clarity of swaras, devotional intensity, and a genuine love for Carnatic music that inspires students at every stage.',
+        specs: ['Carnatic Vocal', 'Raga Alapana', 'Kriti Training', 'Stage Performance'],
+        achievements: ['25+ years performing experience', 'Trained under leading Carnatic masters', 'Regular performer at music festivals', 'Mentor to award-winning students']
+      },
+      {
+        name: 'Dr. Roopa Ganesh',
+        role: 'Carnatic Vocal Faculty',
+        category: 'VOCAL',
+        image: null,
+        thumb: null,
+        bio: 'With a doctorate in music and years of performing experience, Dr. Roopa brings scholarly depth and artistic sensitivity to her teaching.',
+        fullBio: 'Dr. Roopa Ganesh combines rigorous academic scholarship with a rich performing career. Her teaching draws on musicological research as well as years of stage experience, offering students a uniquely well-rounded approach to Carnatic vocal training.',
+        specs: ['Carnatic Vocal', 'Music Theory & Composition', 'Devotional Music', 'Youth Training'],
+        achievements: ['Doctorate in Carnatic Music', 'Published research in classical music', '15+ years of teaching', 'Organized annual youth music camps']
+      },
+      {
+        name: 'Sri Vittal Ramamurthy',
+        role: 'Violin Faculty',
+        category: 'VIOLIN',
+        image: null,
+        thumb: null,
+        bio: 'A seasoned Carnatic violinist who has accompanied leading artists on concert stages across India and abroad, bringing technical precision to his teaching.',
+        fullBio: 'Sri Vittal Ramamurthy is one of the most respected Carnatic violinists in the region, with a career spanning prestigious concert halls across India and international stages. His teaching is rooted in technical excellence and musical sensitivity.',
+        specs: ['Carnatic Violin', 'Bowing Technique', 'Raga Alapana on Violin', 'Concert Training'],
+        achievements: ['Accompanied A-grade artists at major sabhas', '20+ years concert experience', 'Performed internationally', 'Trained students who perform at national level']
+      },
+      {
+        name: 'Srihari Vittal',
+        role: 'Violin Faculty',
+        category: 'VIOLIN',
+        image: null,
+        thumb: null,
+        bio: 'A young and dynamic violinist carrying forward the Carnatic violin tradition with passion, precision, and deep musical intuition.',
+        fullBio: 'Srihari Vittal represents the vibrant new generation of Carnatic violinists. Mentored by senior masters, he brings youthful energy and disciplined technique to both the concert stage and the classroom, making him a beloved teacher among young students.',
+        specs: ['Carnatic Violin', 'Technique & Tone', 'Accompaniment Skills', 'Youth Mentorship'],
+        achievements: ['Winner of state-level violin competitions', 'Mentored by senior Carnatic masters', 'Performed at leading music festivals', 'Active concert artist']
+      },
+      {
+        name: 'Smt. Rekha',
+        role: 'Violin Faculty',
+        category: 'VIOLIN',
+        image: null,
+        thumb: null,
+        bio: 'An accomplished Carnatic violinist dedicated to passing on the beauty of the instrument to the next generation of musicians.',
+        fullBio: 'Smt. Rekha has devoted fifteen years to teaching Carnatic violin with patience, warmth, and an unwavering commitment to excellence. She is particularly passionate about encouraging women and young girls to take up the instrument.',
+        specs: ['Carnatic Violin', 'Beginner to Advanced Training', 'Rhythm & Melody', 'Ensemble Playing'],
+        achievements: ['15 years of teaching experience', 'Performed across South India', 'Dedicated to women in classical music', 'Organized violin workshops']
+      },
+      {
+        name: 'Sri N. Rajaraman',
+        role: 'Ghatam Faculty',
+        category: 'GHATAM',
+        image: null,
+        thumb: null,
+        bio: 'A master ghatam artist with extraordinary rhythmic command, known for bringing the clay pot to the forefront of classical percussion.',
+        fullBio: 'Sri N. Rajaraman has spent three decades perfecting the art of ghatam, an instrument often underestimated yet endlessly expressive in the hands of a true master. His concerts are celebrated for their rhythmic virtuosity and improvisational brilliance.',
+        specs: ['Ghatam Performance', 'Tala & Laya', 'Percussion Ensemble', 'Rhythmic Improvisation'],
+        achievements: ['Disciple of legendary ghatam masters', 'Performed at Thyagaraja Aradhana festival', '30+ years performing', 'Known for dynamic concert performances']
+      },
+      {
+        name: 'Sri Trichi Krishna Swamy',
+        role: 'Ghatam Faculty',
+        category: 'GHATAM',
+        image: null,
+        thumb: null,
+        bio: 'A celebrated ghatam vidwan whose nuanced playing brings out the full expressive range of this ancient percussion instrument.',
+        fullBio: 'Sri Trichi Krishna Swamy is a vidwan of rare refinement, whose ghatam playing is admired for its subtlety and depth. Trained in the lineage of Sri Trichy Sankaran, he brings an unmatched understanding of Carnatic laya to his teaching.',
+        specs: ['Ghatam Technique', 'Laya Vinyasa', 'Classical Percussion', 'Concert Accompaniment'],
+        achievements: ['Acclaimed ghatam vidwan', 'Featured in major Carnatic concerts', 'Trained under Sri Trichy Sankaran lineage', '25+ years of teaching']
+      },
+      {
+        name: 'Sri C. Balachandra Bhat',
+        role: 'Veda & Heritage Faculty',
+        category: 'VEDA',
+        image: null,
+        thumb: null,
+        bio: 'A dedicated scholar and practitioner of Vedic traditions, committed to preserving and transmitting our ancient cultural and spiritual heritage.',
+        fullBio: 'Sri C. Balachandra Bhat is a revered scholar of Vedic traditions, trained in the traditional gurukula system. His work bridges ancient wisdom and modern education, making Vedic chanting and heritage studies accessible and meaningful for students of all ages.',
+        specs: ['Vedic Chanting', 'Sanskrit Shlokas', 'Heritage Studies', 'Devotional Practices'],
+        achievements: ['20+ years of Vedic scholarship', 'Trained in traditional gurukula system', 'Conducted heritage workshops across India', 'Published Vedic chanting guides']
+      }
+    ];
+
+    let currentGuru = 0;
+
+    const LOTUS_SVG_SMALL = '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z" fill="#B8894A" opacity="0.7"/><circle cx="12" cy="12" r="3" fill="#B8894A"/></svg>';
+
+    function getInitial(name) {
+      return name.replace(/^(Sri|Smt\.|Dr\.)\s+/i, '').charAt(0).toUpperCase();
+    }
+
+    function buildImgHtml(guru, cssClass, minHeight) {
+      if (guru.image) {
+        return '<img src="' + guru.image + '" alt="' + guru.name + '" class="' + cssClass + '" onerror="this.parentNode.innerHTML=\'<div class=\\\'' + cssClass.replace('faculty-modal-img', 'faculty-modal-placeholder-img').replace('faculty-img-panel img', 'faculty-placeholder-img') + '\\\'>' + getInitial(guru.name) + '</div>\'">';
+      }
+      var placeholderClass = (cssClass === 'faculty-modal-img') ? 'faculty-modal-placeholder-img' : 'faculty-placeholder-img';
+      return '<div class="' + placeholderClass + '">' + getInitial(guru.name) + '</div>';
+    }
+
+    function renderGuruCard(idx) {
+      currentGuru = idx;
+      var g = gurus[idx];
+      var imgHtml;
+      if (g.image) {
+        imgHtml = '<img src="' + g.image + '" alt="' + g.name + '" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display=\'none\';this.parentNode.innerHTML=\'<div class=\\\"faculty-placeholder-img\\\">' + getInitial(g.name) + '</div>\'">';
+      } else {
+        imgHtml = '<div class="faculty-placeholder-img">' + getInitial(g.name) + '</div>';
+      }
+
+      var specsHtml = g.specs.map(function(s) {
+        return '<li class="guru-spec-item">' + LOTUS_SVG_SMALL + s + '</li>';
+      }).join('');
+
+      var cardHtml = '<div class="faculty-main-card">'
+        + '<div class="faculty-img-panel">' + imgHtml + '</div>'
+        + '<div class="faculty-content-panel">'
+        + '<svg class="faculty-lotus-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z" fill="#B8894A" opacity="0.7"/><circle cx="12" cy="12" r="3" fill="#B8894A"/></svg>'
+        + '<h2 class="guru-name">' + g.name + '</h2>'
+        + '<div class="guru-role">' + g.role + '</div>'
+        + '<p class="guru-bio">' + g.bio + '</p>'
+        + '<div class="guru-divider-line"></div>'
+        + '<div class="guru-specs-label">SPECIALIZATIONS</div>'
+        + '<ul class="guru-specs-list">' + specsHtml + '</ul>'
+        + '<button class="guru-view-btn" onclick="openGuruModal(' + idx + ')">&#128065; VIEW FULL PROFILE</button>'
+        + '</div>'
+        + '</div>';
+
+      document.getElementById('faculty-card').innerHTML = cardHtml;
+
+      // Update dots active state
+      var dotEls = document.querySelectorAll('.faculty-dot');
+      dotEls.forEach(function(d, i) {
+        d.classList.toggle('active', i === idx);
+      });
+
+      // Update thumbs active state and scroll into view
+      var thumbEls = document.querySelectorAll('.faculty-thumb');
+      thumbEls.forEach(function(t, i) {
+        t.classList.toggle('active', i === idx);
+      });
+      var activeThumb = document.querySelector('.faculty-thumb.active');
+      if (activeThumb) {
+        activeThumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+    }
+
+    function renderGuruDots() {
+      var container = document.getElementById('guru-dots');
+      container.innerHTML = '';
+      gurus.forEach(function(g, i) {
+        var btn = document.createElement('button');
+        btn.className = 'faculty-dot' + (i === 0 ? ' active' : '');
+        btn.setAttribute('aria-label', 'Go to ' + g.name);
+        btn.addEventListener('click', function() { renderGuruCard(i); });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderGuruThumbs() {
+      var container = document.getElementById('guru-thumbs');
+      container.innerHTML = '';
+      gurus.forEach(function(g, i) {
+        var thumb = document.createElement('div');
+        thumb.className = 'faculty-thumb' + (i === 0 ? ' active' : '');
+
+        var imgSection;
+        if (g.thumb || g.image) {
+          var src = g.thumb || g.image;
+          imgSection = '<img src="' + src + '" alt="' + g.name + '" onerror="this.parentNode.innerHTML=\'<div class=\\\"faculty-thumb-placeholder-img\\\">' + getInitial(g.name) + '</div>\' + this.parentNode.innerHTML.replace(this.outerHTML,\'\');">';
+        } else {
+          imgSection = '<div class="faculty-thumb-placeholder-img">' + getInitial(g.name) + '</div>';
+        }
+
+        // Simplify thumb name: drop honorific prefix for display brevity
+        var shortName = g.name.replace(/^(Sri|Smt\.|Dr\.)\s+/i, '');
+
+        thumb.innerHTML = imgSection
+          + '<div class="faculty-thumb-name">' + shortName + '</div>'
+          + '<div class="faculty-thumb-cat">' + g.category + '</div>';
+
+        thumb.addEventListener('click', function() { renderGuruCard(i); });
+        container.appendChild(thumb);
+      });
+    }
+
+    function guruNav(dir) {
+      var next = (currentGuru + dir + gurus.length) % gurus.length;
+      renderGuruCard(next);
+    }
+
+    function openGuruModal(idx) {
+      var g = gurus[idx];
+
+      // Build image side
+      var imgHtml;
+      if (g.image) {
+        imgHtml = '<img src="' + g.image + '" alt="' + g.name + '" class="faculty-modal-img" onerror="this.parentNode.innerHTML=\'<div class=\\\"faculty-modal-placeholder-img\\\">' + getInitial(g.name) + '</div>\'">';
+      } else {
+        imgHtml = '<div class="faculty-modal-placeholder-img">' + getInitial(g.name) + '</div>';
+      }
+      document.getElementById('guru-modal-img').innerHTML = imgHtml;
+
+      // Build achievements list
+      var achievementsHtml = g.achievements.map(function(a) {
+        return '<li class="modal-achievement-item">' + a + '</li>';
+      }).join('');
+
+      // Build specs list
+      var modalSpecsHtml = g.specs.map(function(s) {
+        return '<li class="modal-spec-item">' + LOTUS_SVG_SMALL + s + '</li>';
+      }).join('');
+
+      var contentHtml = LOTUS_SVG_SMALL.replace('<svg', '<svg style="width:20px;height:20px;margin-bottom:14px;"')
+        + '<h3 class="modal-name">' + g.name + '</h3>'
+        + '<div class="modal-role">' + g.role + '</div>'
+        + '<div class="modal-divider"></div>'
+        + '<p class="modal-bio">' + g.fullBio + '</p>'
+        + '<div class="modal-section-title">Achievements</div>'
+        + '<ul class="modal-achievements-list">' + achievementsHtml + '</ul>'
+        + '<div class="modal-section-title">Specializations</div>'
+        + '<ul class="modal-specs-list">' + modalSpecsHtml + '</ul>';
+
+      document.getElementById('guru-modal-content').innerHTML = contentHtml;
+
+      document.getElementById('guru-modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeGuruModal() {
+      document.getElementById('guru-modal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // Arrow buttons
+    document.getElementById('guru-prev').addEventListener('click', function() { guruNav(-1); });
+    document.getElementById('guru-next').addEventListener('click', function() { guruNav(1); });
+
+    // Modal close button
+    document.getElementById('guru-modal-close').addEventListener('click', closeGuruModal);
+
+    // Click overlay to close (not on modal box)
+    document.getElementById('guru-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeGuruModal();
+    });
+
+    // ESC key to close modal
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeGuruModal();
+    });
+
+    // Initialize faculty carousel
+    renderGuruDots();
+    renderGuruThumbs();
+    renderGuruCard(0);
+
+    /* ===== Events Carousel ===== */
+    (function() {
+      var track = document.getElementById('events-track');
+      if (!track) return;
+      var cards = Array.from(track.querySelectorAll('.event-card'));
+      var evDots = Array.from(document.querySelectorAll('.events-dot'));
+      var evPage = 0;
+
+      function getPerPage() {
+        if (window.innerWidth < 640) return 1;
+        if (window.innerWidth < 1024) return 2;
+        return 4;
+      }
+
+      function maxPage() {
+        return Math.max(0, cards.length - getPerPage());
+      }
+
+      function goTo(page) {
+        evPage = Math.max(0, Math.min(page, maxPage()));
+        var cardEl = cards[0];
+        var gap = 20;
+        var cardW = cardEl ? (cardEl.offsetWidth + gap) : 0;
+        track.style.transform = 'translateX(-' + (evPage * cardW) + 'px)';
+        evDots.forEach(function(d, i) { d.classList.toggle('active', i === evPage); });
+        document.getElementById('ev-prev').disabled = evPage === 0;
+        document.getElementById('ev-next').disabled = evPage >= maxPage();
+      }
+
+      document.getElementById('ev-prev').addEventListener('click', function() { goTo(evPage - 1); });
+      document.getElementById('ev-next').addEventListener('click', function() { goTo(evPage + 1); });
+      evDots.forEach(function(d, i) { d.addEventListener('click', function() { goTo(i); }); });
+      window.addEventListener('resize', function() { goTo(evPage); });
+      goTo(0);
+
+      // Tab switching
+      document.querySelectorAll('.events-tab').forEach(function(tab) {
+        tab.addEventListener('click', function() {
+          document.querySelectorAll('.events-tab').forEach(function(t) { t.classList.remove('active'); });
+          this.classList.add('active');
+        });
+      });
+    })();
+
+    /* ===== Contact Form ===== */
+    function handleContactForm(e) {
+      e.preventDefault();
+      var btn = e.target.querySelector('.btn-send');
+      var orig = btn.textContent;
+      btn.textContent = 'MESSAGE SENT ✓';
+      btn.style.background = '#4a7c59';
+      setTimeout(function() {
+        btn.textContent = orig;
+        btn.style.background = '';
+        e.target.reset();
+      }, 3000);
+    }
+
+    /* ===== Button nav links ===== */
+    document.querySelector('.btn-enroll').addEventListener('click', function() {
+      window.location.href = 'register.html';
+    });
+    document.querySelector('.btn-primary').addEventListener('click', function() {
+      document.getElementById('programs').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.querySelector('.btn-secondary').addEventListener('click', function() {
+      window.location.href = 'register.html';
+    });
+  </script>
+</body>
+</html>
