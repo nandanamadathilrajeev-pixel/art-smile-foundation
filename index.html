@@ -44,29 +44,60 @@
     }
 
     .nav-logo {
-      height: 50px;
-      width: 50px;
-      opacity: 0;
-      animation: fadeIn 0.8s ease 0.2s forwards;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; gap: 11px;
+      opacity: 0; animation: fadeIn 0.8s ease 0.2s forwards;
+      text-decoration: none; flex-shrink: 0;
+    }
+    .nav-logo-icon { width: 46px; height: 46px; flex-shrink: 0; }
+    .nav-logo-text-wrap { display: flex; flex-direction: column; line-height: 1.1; }
+    .nav-logo-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px; font-weight: 700; color: #2E221B; letter-spacing: 0.01em;
+    }
+    .nav-logo-tagline {
+      font-size: 8.5px; font-weight: 600; letter-spacing: 0.2em;
+      text-transform: uppercase; color: #B8894A; margin-top: 2px;
     }
 
-    .nav-logo-placeholder {
-      width: 50px;
-      height: 50px;
-      background: linear-gradient(135deg, #B8894A 0%, #D4B06A 100%);
-      border-radius: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 24px;
-      font-weight: 700;
-      color: #F6F0E6;
-      letter-spacing: -1px;
+    /* Hamburger */
+    .nav-hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 6px; background: none; border: none;
+      z-index: 1100; flex-shrink: 0;
     }
+    .nav-hamburger span {
+      display: block; width: 23px; height: 2px;
+      background: #2E221B; border-radius: 2px; transition: all 0.3s ease;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); background: #6B1F2B; }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); background: #6B1F2B; }
+
+    /* Mobile menu overlay */
+    .mobile-menu {
+      position: fixed; inset: 0; background: #F6F0E6;
+      z-index: 1050; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; gap: 28px;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+      padding: 40px 24px;
+    }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-menu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px; font-weight: 600; color: #2E221B;
+      text-decoration: none; letter-spacing: -0.3px; transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: #6B1F2B; }
+    .mobile-menu-divider { width: 40px; height: 1px; background: rgba(184,137,74,0.4); }
+    .mobile-menu-cta {
+      margin-top: 8px; padding: 14px 44px;
+      background: #6B1F2B; color: #F6F0E6; border: none;
+      font-family: 'Inter', sans-serif; font-size: 13px;
+      font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; border-radius: 2px; transition: background 0.25s;
+    }
+    .mobile-menu-cta:hover { background: #4E1420; }
 
     /* Navigation Links */
     .nav-center {
@@ -1381,120 +1412,121 @@
       flex-shrink: 0;
     }
 
-    /* Responsive */
+    /* ===== RESPONSIVE ===== */
+
+    /* Tablet – 1200px */
     @media (max-width: 1200px) {
-      .hero-content {
-        padding-left: 60px;
-      }
-
-      nav {
-        padding: 0 60px;
-      }
-
-      .hero-headline {
-        font-size: 56px;
-      }
-
-      .about-section,
-      .values-section {
-        padding: 100px 60px;
-      }
-
-      .about-container {
-        gap: 80px;
-      }
-
-      .about-heading {
-        font-size: 56px;
-      }
-
-      .values-grid {
-        gap: 40px;
-      }
-
-      .value-icon {
-        width: 100px;
-        height: 100px;
-      }
+      nav { padding: 0 40px; }
+      .hero-content { padding-left: 40px; }
+      .hero-headline { font-size: 56px; }
+      .about-section, .values-section { padding: 80px 40px; }
+      .about-heading { font-size: 54px; }
+      .programs-section, .faculty-section, .events-section { padding: 80px 40px; }
+      .programs-title, .faculty-title, .events-title { font-size: 48px; }
+      .contact-section { padding: 80px 40px; }
+      .site-footer { padding: 56px 40px 28px; }
+      .footer-top { grid-template-columns: 2fr 1fr 1fr; }
+      .footer-top > div:last-child { grid-column: 1 / -1; }
+      .faculty-arrow.prev { left: -44px; }
+      .faculty-arrow.next { right: -44px; }
     }
 
+    /* Mobile – 768px */
     @media (max-width: 768px) {
-      .hero-content {
-        padding-left: 24px;
-        padding-right: 24px;
-        max-width: 100%;
-      }
+      /* Nav */
+      nav { padding: 0 20px; height: 66px; }
+      .nav-center, .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-logo-text-wrap { display: none; }
 
-      nav {
-        padding: 0 24px;
-        height: 70px;
-      }
+      /* Hero */
+      .hero-content { padding-left: 20px; padding-right: 20px; max-width: 100%; }
+      .hero-headline { font-size: 38px; }
+      .hero-subtext { font-size: 15px; }
+      .hero-buttons { flex-direction: column; gap: 12px; }
+      .btn-primary, .btn-secondary { padding: 14px 32px; font-size: 14px; width: 100%; text-align: center; }
 
-      .nav-center {
-        display: none;
-      }
+      /* About */
+      .about-section { padding: 60px 20px; }
+      .about-container { grid-template-columns: 1fr; gap: 40px; }
+      .about-heading { font-size: 38px; }
+      .about-body { font-size: 16px; }
+      .about-buttons { flex-direction: column; align-items: flex-start; gap: 16px; }
 
-      .hero-headline {
-        font-size: 40px;
-      }
+      /* Values */
+      .values-section { padding: 0 20px 60px; }
+      .values-grid { grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 48px; }
+      .value-item { text-align: left; }
+      .value-icon { margin-left: 0; width: 80px; height: 80px; }
+      .value-title { text-align: left; font-size: 18px; }
+      .value-description { text-align: left; }
 
-      .hero-subtext {
-        font-size: 16px;
-      }
+      /* Programs */
+      .programs-section { padding: 60px 20px; }
+      .programs-title { font-size: 34px; }
+      .programs-subtitle { font-size: 14px; }
+      .program-row-featured { grid-template-columns: 1fr; }
+      .program-featured-img { height: 240px; }
+      .program-featured-content { padding: 28px 24px; }
+      .program-row-three { grid-template-columns: 1fr; }
+      .program-card-img { height: 200px; }
+      .program-row-footer { grid-template-columns: 1fr; }
+      .program-footer-img { height: 200px; }
+      .program-footer-content { padding: 28px 24px; }
+      .prog-title { font-size: 26px; }
 
-      .hero-buttons {
-        flex-direction: column;
-      }
+      /* Events */
+      .events-section { padding: 60px 20px; }
+      .events-title { font-size: 34px; }
+      .events-subtitle { font-size: 14px; }
+      .events-tabs { overflow-x: auto; justify-content: flex-start; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .events-tabs::-webkit-scrollbar { display: none; }
+      .events-tab { white-space: nowrap; padding: 12px 20px; }
+      .events-arrow { display: none; }
+      .event-card { flex: 0 0 85vw; }
+      .events-info-bar { grid-template-columns: 1fr; }
+      .events-info-item { border-right: none; border-bottom: 1px solid rgba(184,137,74,0.15); }
+      .events-info-item:last-child { border-bottom: none; }
 
-      .about-section,
-      .values-section {
-        padding: 80px 24px;
-      }
+      /* Faculty */
+      .faculty-section { padding: 60px 20px; }
+      .faculty-title { font-size: 34px; }
+      .faculty-carousel-outer { margin: 0; }
+      .faculty-main-card { grid-template-columns: 1fr; min-height: auto; }
+      .faculty-img-panel { height: 280px; }
+      .faculty-placeholder-img { min-height: 280px; font-size: 64px; }
+      .faculty-content-panel { padding: 28px 24px; }
+      .guru-name { font-size: 30px; }
+      .guru-specs-list { grid-template-columns: 1fr; }
+      .faculty-arrow { display: none; }
+      .faculty-thumbs { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; flex-wrap: nowrap; }
+      .faculty-thumbs::-webkit-scrollbar { display: none; }
+      .faculty-thumb { min-width: 110px; }
 
-      .about-container {
-        grid-template-columns: 1fr;
-        gap: 60px;
-      }
+      /* Contact */
+      .contact-section { padding: 60px 20px; }
+      .contact-title { font-size: 38px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+      .contact-form-card { padding: 24px 18px; }
+      .form-row { grid-template-columns: 1fr; }
 
-      .about-heading {
-        font-size: 40px;
-      }
-
-      .about-body {
-        font-size: 18px;
-      }
-
-      .about-buttons {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .values-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 40px;
-      }
-
-      .value-item {
-        text-align: left;
-      }
-
-      .value-icon {
-        margin-left: 0;
-      }
-
-      .value-title {
-        text-align: left;
-      }
-
-      .value-description {
-        text-align: left;
-      }
+      /* Footer */
+      .site-footer { padding: 48px 20px 24px; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 36px; padding-bottom: 36px; }
+      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
     }
 
+    /* Small mobile – 480px */
     @media (max-width: 480px) {
-      .values-grid {
-        grid-template-columns: 1fr;
-      }
+      .hero-headline { font-size: 32px; }
+      .values-grid { grid-template-columns: 1fr; }
+      .event-card { flex: 0 0 92vw; }
+      .footer-top { grid-template-columns: 1fr; }
+      .about-heading { font-size: 32px; }
+      .contact-title { font-size: 30px; }
+      .nav-logo-text-wrap { display: flex; }
+      .nav-logo-name { font-size: 14px; }
+      .nav-logo-tagline { display: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1630,32 +1662,66 @@
     .footer-bottom-links a { font-size: 12px; color: rgba(246,240,230,0.3); text-decoration: none; transition: color 0.2s; }
     .footer-bottom-links a:hover { color: rgba(246,240,230,0.65); }
 
-    @media (max-width: 900px) {
-      .contact-grid { grid-template-columns: 1fr; }
-      .footer-top { grid-template-columns: 1fr 1fr; }
-      .contact-section { padding: 60px 24px; }
-      .site-footer { padding: 48px 24px 24px; }
+    @media (max-width: 960px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 28px; }
     }
   </style>
 </head>
 <body>
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#home" class="mob-link">Home</a>
+    <a href="#about" class="mob-link">About Us</a>
+    <a href="#programs" class="mob-link">Programs</a>
+    <a href="#faculty" class="mob-link">Faculty</a>
+    <a href="#events" class="mob-link">Events</a>
+    <a href="#contact" class="mob-link">Contact</a>
+    <div class="mobile-menu-divider"></div>
+    <button class="mobile-menu-cta" onclick="window.location.href='register.html'">Enroll Now</button>
+  </div>
+
   <!-- Navigation Bar -->
   <nav id="navbar">
-    <div class="nav-logo">
-      <div class="nav-logo-placeholder">A&S</div>
-    </div>
+    <a class="nav-logo" href="#home">
+      <!-- Veena & Lotus logo mark -->
+      <svg class="nav-logo-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="23" fill="rgba(184,137,74,0.08)" stroke="#B8894A" stroke-width="1"/>
+        <!-- Lotus petals -->
+        <path d="M24 7C22.2 12 20 16.5 20 20.5C20 22.9 21.8 24.8 24 24.8C26.2 24.8 28 22.9 28 20.5C28 16.5 25.8 12 24 7Z" fill="#B8894A"/>
+        <path d="M11 17C14.5 18.2 17 20.2 18.5 22C17 23.8 15 24.8 12.8 24.8C10.2 24.8 8.2 23 8.2 20.8C8.2 18.8 9.2 17.5 11 17Z" fill="#B8894A" opacity="0.55"/>
+        <path d="M37 17C33.5 18.2 31 20.2 29.5 22C31 23.8 33 24.8 35.2 24.8C37.8 24.8 39.8 23 39.8 20.8C39.8 18.8 38.8 17.5 37 17Z" fill="#B8894A" opacity="0.55"/>
+        <path d="M16 10C17.5 14 18.5 17.5 18.5 22C16.5 22 14.5 21.2 13 19.5C10.8 17 11 13 13.2 11C14 10.3 15 10 16 10Z" fill="#B8894A" opacity="0.28"/>
+        <path d="M32 10C30.5 14 29.5 17.5 29.5 22C31.5 22 33.5 21.2 35 19.5C37.2 17 37 13 34.8 11C34 10.3 33 10 32 10Z" fill="#B8894A" opacity="0.28"/>
+        <!-- Centre jewel -->
+        <circle cx="24" cy="24.8" r="2.8" fill="#6B1F2B"/>
+        <!-- Veena strings -->
+        <line x1="21.2" y1="27.4" x2="18.5" y2="38.5" stroke="#B8894A" stroke-width="0.9" stroke-linecap="round"/>
+        <line x1="24" y1="27.6" x2="24" y2="38.5" stroke="#B8894A" stroke-width="0.9" stroke-linecap="round"/>
+        <line x1="26.8" y1="27.4" x2="29.5" y2="38.5" stroke="#B8894A" stroke-width="0.9" stroke-linecap="round"/>
+        <!-- Gourd -->
+        <ellipse cx="24" cy="40" rx="5.8" ry="3.2" fill="rgba(184,137,74,0.18)" stroke="#B8894A" stroke-width="1"/>
+      </svg>
+      <div class="nav-logo-text-wrap">
+        <span class="nav-logo-name">Arts &amp; Smile</span>
+        <span class="nav-logo-tagline">Indian Classical Music</span>
+      </div>
+    </a>
+
     <div class="nav-center">
       <a href="#home">Home</a>
       <a href="#about">About Us</a>
       <a href="#programs">Programs</a>
       <a href="#faculty">Faculty</a>
       <a href="#events">Events</a>
-      <a href="#gallery">Gallery</a>
       <a href="#contact">Contact</a>
     </div>
     <div class="nav-cta">
       <button class="btn-enroll">Enroll Now</button>
     </div>
+    <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
   </nav>
 
   <!-- Hero Section -->
@@ -2376,6 +2442,25 @@
   </footer>
 
   <script>
+    /* ===== Hamburger / Mobile Menu ===== */
+    var hamburger = document.getElementById('hamburger');
+    var mobileMenu = document.getElementById('mobile-menu');
+
+    function toggleMenu() {
+      var open = hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+    hamburger.addEventListener('click', toggleMenu);
+
+    document.querySelectorAll('.mob-link').forEach(function(link) {
+      link.addEventListener('click', function() {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
     // Carousel functionality
     const slides = document.querySelectorAll('.carousel-slide');
     const dots = document.querySelectorAll('.dot');
